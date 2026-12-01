@@ -126,5 +126,4 @@ namespace RazorPageBlackpoolWebsite.Services.Breadcrumb
 
     }
 
-
 }
