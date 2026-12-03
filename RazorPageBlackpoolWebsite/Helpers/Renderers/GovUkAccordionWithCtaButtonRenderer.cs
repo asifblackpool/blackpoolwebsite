@@ -101,8 +101,17 @@ namespace RazorPageBlackpoolWebsite.Helpers.Renderers
                 anchor.AddCssClass("cta-link-button");
                 anchor.AddCssClass("accessibility-tab");
 
-                var encodedUrl = _htmlEncoder.Encode(item.CtaAccordionButton.Url);
-                anchor.Attributes["onclick"] = $"window.location.href='{encodedUrl.Replace("'", "\\'")}'";
+                var url = item.CtaAccordionButton.Url;
+
+                // The URL may already be HTML-encoded upstream (e.g. &amp; from Contensis rich text).
+                // Decode once so the JS string contains the raw URL (& not &amp;).
+                url = System.Net.WebUtility.HtmlDecode(url);
+
+                // Serialize as a JSON string literal -> safely escaped for JS ("..." with quotes,
+                // escapes backslashes/quotes/control chars, leaves & and ' alone).
+                var jsUrlLiteral = System.Text.Json.JsonSerializer.Serialize(url);
+
+                anchor.Attributes["onclick"] = $"window.location.href={jsUrlLiteral};";
                 anchor.InnerHtml.Append(_htmlEncoder.Encode(item.CtaAccordionButton.Text));
 
                 bodyDiv.InnerHtml.AppendHtml(anchor);
