@@ -28,15 +28,24 @@
         
             counter++;
         }
-        catch (Exception ex)
-        {
-            <div class="error-alert">
-                @ex.Message
-                @if (ex.InnerException != null) {
-                    <br/><small>@ex.InnerException.Message</small>
+            catch (Exception ex)
+            {
+                // Report JSON failures so they surface in the log via JsonDiagnostics
+                if (ex is Newtonsoft.Json.JsonException)
+                {
+                    Content.Modelling.Helpers.JsonDiagnostics.Report($"CanvasView:{item.ClassName}", item.Content ?? "");
                 }
-            </div>
-        }
+
+                <div class="error-alert">
+                    @ex.Message
+                    @if (ex.InnerException != null)
+                    {
+                        <br />
+
+                        <small>@ex.InnerException.Message</small>
+                    }
+                </div>
+            }
     }
     </div>
 }

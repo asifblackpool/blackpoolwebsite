@@ -1,5 +1,6 @@
 ﻿using Content.Modelling.Models.Canvas.Lists;
 using Content.Modelling.Models.GenericTypes;
+using Content.Modelling.Helpers;
 using Newtonsoft.Json;
 using RazorPageBlackpoolWebsite.Helpers.Wrappers;
 
@@ -19,24 +20,51 @@ namespace RazorPageBlackpoolWebsite.Helpers.Serialisation
 
         public T? Deserialize<T>(SerialisedItem item)
         {
-            return JsonConvert.DeserializeObject<T>(item.Content, Settings);
+            var json = item?.Content;
+
+            if (!LooksLikeJson(json))
+                return default;
+
+            try
+            {
+                return JsonConvert.DeserializeObject<T>(json!, Settings);
+            }
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report($"SerializationHelper.Deserialize<{typeof(T).Name}>", json!);
+                return default;
+            }
         }
 
         public Task<T?> DeserializeAsync<T>(SerialisedItem item)
         {
-            // JsonConvert.DeserializeObject is synchronous; wrap it so the
-            // signature stays async without spinning up a thread pool thread
-            // for no reason.
+            var json = item?.Content;
+
+            if (!LooksLikeJson(json))
+                return Task.FromResult<T?>(default);
+
             try
             {
-                var result = JsonConvert.DeserializeObject<T>(item.Content, Settings);
+                var result = JsonConvert.DeserializeObject<T>(json!, Settings);
                 return Task.FromResult(result);
             }
-            catch
+            catch (JsonException)
             {
+                JsonDiagnostics.Report($"SerializationHelper.DeserializeAsync<{typeof(T).Name}>", json!);
                 return Task.FromResult<T?>(default);
             }
         }
-    }
 
+        private static bool LooksLikeJson(string? json)
+        {
+            if (string.IsNullOrWhiteSpace(json))
+                return false;
+
+            var first = json.TrimStart()[0];
+            return first == '{' || first == '['
+                || first == '"' || first == 't'
+                || first == 'f' || first == 'n'
+                || first == '-' || char.IsDigit(first);
+        }
+    }
 }

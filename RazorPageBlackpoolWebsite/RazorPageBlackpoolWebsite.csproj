@@ -31,6 +31,7 @@
 
   <ItemGroup>
     <Content Remove="nuget.config" />
+    <Content Remove="Pages\Shared\_BusinessHome.cshtml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -40,7 +41,7 @@
     <PackageReference Include="Zengenti.Contensis.Delivery" Version="17.0.1" />
     <PackageReference Include="Zengenti.Contensis.Management" Version="17.0.1" />
     <!-- Shared library pulled securely from GitHub Packages during CI/CD pipeline -->
-    <PackageReference Include="Content.Modelling" Version="1.0.33" />
+    <PackageReference Include="Content.Modelling" Version="1.0.35" />
   </ItemGroup>
 
   <ItemGroup>
@@ -53,7 +54,7 @@
     <None Include="nuget.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\shared\lgwebsite.data\content.modelling\content.modelling.csproj" Condition="Exists('..\..\shared\lgwebsite.data\content.modelling\content.modelling.csproj')" />
+    <ProjectReference Include="..\..\shared\lgwebsite.data\content.modelling\Content.Modelling.csproj" Condition="Exists('..\..\shared\lgwebsite.data\content.modelling\Content.Modelling.csproj')" />
   </ItemGroup>
 
 </Project>

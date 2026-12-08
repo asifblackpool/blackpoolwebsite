@@ -1,7 +1,9 @@
 ﻿using Content.Modelling.Models.GenericTypes;
 using Content.Modelling.Models.Components;
+using Content.Modelling.Helpers;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
 using RazorPageBlackpoolWebsite.Helpers.Renderers.Components;
 using RazorPageBlackpoolWebsite.Helpers.Wrappers;
@@ -15,7 +17,7 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
         private readonly ISerializationHelper _serializer;
         private readonly ViewComponentRenderer _renderer;
 
-        public ServiceMessageHandler(ViewComponentRenderer renderer,ISerializationHelper serializer)
+        public ServiceMessageHandler(ViewComponentRenderer renderer, ISerializationHelper serializer)
         {
             _renderer = renderer;
             _serializer = serializer;
@@ -29,23 +31,35 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
         {
             var htmlContent = new HtmlContentBuilder();
 
+            if (string.IsNullOrWhiteSpace(item?.Content))
+                return htmlContent;
+
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = item.Content.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
+            {
+                return htmlContent;
+            }
+
             try
             {
                 // Deserialize the quote content
                 var content = await _serializer.DeserializeAsync<ServiceMessage>(item);
                 string temp = await _renderer.RenderAsync(ContentType, content);
                 htmlContent.AppendHtml(temp);
-
             }
-            catch (Exception ex) 
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("ServiceMessageHandler", item.Content);
+            }
+            catch (Exception ex)
             {
                 htmlContent.AppendHtml($"<!-- Error processing Service Message Handler: {ex.Message} -->");
             }
 
-           return htmlContent;
-
+            return htmlContent;
         }
-
-     
     }
 }

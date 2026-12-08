@@ -17,7 +17,7 @@
 
         // --- Conditionally add the stylesheet ---
         // Normalize the provided path: remove tilde, collapse multiple slashes
-        var rawPath = '~/SiteElements/ChannelShift//Content//styles/documents/index.css';
+        var rawPath = '~/static/SiteElements/ChannelShift//Content//styles/documents/index.css';
         var stylesheetHref = rawPath.replace(/~\/+/, '/').replace(/\/+/g, '/');
 
         // Check if the stylesheet is already loaded

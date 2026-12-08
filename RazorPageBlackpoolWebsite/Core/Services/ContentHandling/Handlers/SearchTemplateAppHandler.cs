@@ -2,36 +2,52 @@
 using global::RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
 using global::RazorPageBlackpoolWebsite.Helpers.Wrappers;
 using global::RazorPageBlackpoolWebsite.Helpers;
-    // File: Core/Services/ContentHandling/Handlers/SearchTemplateAppHandler.cs
+// File: Core/Services/ContentHandling/Handlers/SearchTemplateAppHandler.cs
+using Content.Modelling.Helpers;
 using Microsoft.AspNetCore.Html;
+using Newtonsoft.Json;
 using Content.Modelling.Core.Models.Components;
 
 
 namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
+{
+    public class SearchTemplateAppHandler : IContentHandler
     {
-        public class SearchTemplateAppHandler : IContentHandler
-        {
-            private readonly ISerializationHelper _serializer;
-            private readonly IHttpContextAccessor _httpContextAccessor;
-            private readonly IConfiguration _configuration;
+        private readonly ISerializationHelper _serializer;
+        private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly Microsoft.Extensions.Configuration.IConfiguration _configuration;
 
-            public SearchTemplateAppHandler(ISerializationHelper serializer,IHttpContextAccessor httpContextAccessor,IConfiguration configuration)
+        public SearchTemplateAppHandler(ISerializationHelper serializer, IHttpContextAccessor httpContextAccessor, Microsoft.Extensions.Configuration.IConfiguration configuration)
+        {
+            _serializer = serializer;
+            _httpContextAccessor = httpContextAccessor;
+            _configuration = configuration;
+        }
+
+        string IContentHandler.ContentType => throw new NotImplementedException();
+
+        public bool CanHandle(string className) => className == typeof(SearchTemplateApp).Name;
+
+        public async Task<IHtmlContent> HandleAsync(SerialisedItem item)
+        {
+            var html = new HtmlContentBuilder();
+            var context = _httpContextAccessor.HttpContext;
+            if (context == null) return html;
+
+            if (string.IsNullOrWhiteSpace(item?.Content))
+                return html;
+
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = item.Content.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
             {
-                _serializer = serializer;
-                _httpContextAccessor = httpContextAccessor;
-                _configuration = configuration;
+                return html;
             }
 
-            string IContentHandler.ContentType => throw new NotImplementedException();
-
-            public bool CanHandle(string className) => className == typeof(SearchTemplateApp).Name;
-
-            public async Task<IHtmlContent> HandleAsync(SerialisedItem item)
+            try
             {
-                var html = new HtmlContentBuilder();
-                var context = _httpContextAccessor.HttpContext;
-                if (context == null) return html;
-
                 var component = await _serializer.DeserializeAsync<SearchTemplateApp>(item);
                 if (component == null)
                 {
@@ -53,7 +69,7 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
                     : _configuration["GoogleMaps:ApiKey"] ?? "";
                 if (!string.IsNullOrEmpty(apiKey))
                     ResourceHelper.AddScript(context, $"https://maps.googleapis.com/maps/api/js?key={apiKey}");
-                    ResourceHelper.AddScript(context, "/static/SiteElements/ChannelShift/scripts/services/maps/mapservices.js");
+                ResourceHelper.AddScript(context, "/static/SiteElements/ChannelShift/scripts/services/maps/mapservices.js");
 
                 // ------------------------------------------------------------
                 // 2. Register app‑specific scripts
@@ -89,8 +105,15 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
 
                 return html;
             }
-
-          
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("SearchTemplateAppHandler", item.Content);
+                return html;
+            }
+            catch
+            {
+                return html;
+            }
         }
     }
-
+}

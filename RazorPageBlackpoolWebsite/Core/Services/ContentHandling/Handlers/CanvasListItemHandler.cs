@@ -5,6 +5,7 @@ using Content.Modelling.Models.Canvas.Lists;
 using Content.Modelling.Models.GenericTypes;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
 using RazorPageBlackpoolWebsite.Core.Services.ContentProcessing.Interfaces;
@@ -47,10 +48,22 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
             if (canvasItem == null)
                 return htmlContent;
 
+            var contentString = canvasItem.ToString();
+            if (string.IsNullOrWhiteSpace(contentString))
+                return htmlContent;
+
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = contentString.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
+            {
+                return htmlContent;
+            }
+
             try
             {
-                string? content = canvasItem.ToString();
-                JToken token = JToken.Parse(content.SafeString());
+                JToken token = JToken.Parse(contentString.SafeString());
 
                 if (token.Type == JTokenType.Array)
                 {
@@ -67,6 +80,10 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
                         htmlContent.AppendHtml(HandleListBlock(listBlock));
                     }
                 }
+            }
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("CanvasListItemHandler", contentString);
             }
             catch (Exception ex)
             {

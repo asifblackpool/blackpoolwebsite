@@ -1,6 +1,8 @@
 ﻿using Content.Modelling.Models.Canvas.Panels;
 using Content.Modelling.Models.GenericTypes;
+using Content.Modelling.Helpers;
 using Microsoft.AspNetCore.Html;
+using Newtonsoft.Json;
 using RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
 using RazorPageBlackpoolWebsite.Helpers.Interfaces;
 using RazorPageBlackpoolWebsite.Helpers.Wrappers;
@@ -26,6 +28,18 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
         {
             var htmlContent = new HtmlContentBuilder();
 
+            if (string.IsNullOrWhiteSpace(item?.Content))
+                return htmlContent;
+
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = item.Content.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
+            {
+                return htmlContent;
+            }
+
             try
             {
                 // Deserialize the panel content
@@ -37,6 +51,10 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
                     var panelHtml = _panelHelper.BuildPanel(panel);
                     htmlContent.AppendHtml(panelHtml);
                 }
+            }
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("CanvasPanelComplexHandler", item.Content);
             }
             catch (Exception ex)
             {

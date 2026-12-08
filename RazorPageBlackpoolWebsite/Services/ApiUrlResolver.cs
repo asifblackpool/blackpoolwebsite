@@ -18,17 +18,17 @@ namespace RazorPageBlackpoolWebsite.Services
         {
             // 1. Local dev wins
             if (_env.IsDevelopment())
-             //return "ht-tps://api.blackpool.gov.uk/live/";
-             return "http://localhost:86/client-api";
+             return "https://api.blackpool.gov.uk/live";
+             //return "http://localhost:86/client-api";
 
             // 2. Host-based detection (most reliable in Contensis)
             var host = request.Host.Host.ToLowerInvariant();
 
             if (host.StartsWith("preview-") || host.Contains(".preview."))
-                return "https://api.blackpool.gov.uk/preview/";
+                return "https://api.blackpool.gov.uk/preview";
 
             if (host == "www.blackpool.gov.uk" || host == "blackpool.gov.uk")
-                return "https://api.blackpool.gov.uk/live/";
+                return "https://api.blackpool.gov.uk/live";
 
             // 3. Fall back to configured value
             return _settings.BlackpoolRootApiUrl;

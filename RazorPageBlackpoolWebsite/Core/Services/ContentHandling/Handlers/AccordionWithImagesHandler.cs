@@ -1,6 +1,7 @@
 ﻿using Content.Modelling.Constants;
 using Content.Modelling.Models.Components;
 using Content.Modelling.Models.GenericTypes;
+using Content.Modelling.Helpers;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Newtonsoft.Json;
@@ -15,7 +16,6 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
     public class AccordionWithImagesHandler : IContentHandler
     {
         private readonly IGovUkAccordionWithImagesRenderer _accordionRenderer;
-       
 
         public AccordionWithImagesHandler(IGovUkAccordionWithImagesRenderer accordionRenderer)
         {
@@ -33,16 +33,22 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
         {
             var htmlContent = new HtmlContentBuilder();
 
-            if (!CanHandle(item?.ClassName) || string.IsNullOrEmpty(item.Content))
+            if (!CanHandle(item?.ClassName) || string.IsNullOrWhiteSpace(item?.Content))
+            {
+                return htmlContent;
+            }
+
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = item.Content.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
             {
                 return htmlContent;
             }
 
             try
             {
-                if (!CanHandle(item?.ClassName) || string.IsNullOrEmpty(item.Content))
-                    return HtmlString.Empty;
-
                 // Parse and deserialize
                 var content = item.Content.Trim();
                 var jsonObject = JObject.Parse(content);
@@ -58,6 +64,11 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
 
                 // Render and return directly
                 return _accordionRenderer.RenderGovUkAccordion(string.Empty, allItems);
+            }
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("AccordionWithImagesHandler", item.Content);
+                return HtmlString.Empty;
             }
             catch (Exception ex)
             {

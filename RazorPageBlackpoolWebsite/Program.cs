@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.HttpOverrides;
 using Zengenti.Contensis.Delivery;
 using Microsoft.AspNetCore.Rewrite;
 using Content.Modelling.Extensions;
+using Content.Modelling.Helpers;
 using RazorPageBlackpoolWebsite.Core.Interfaces;
 using RazorPageBlackpoolWebsite.Core.Services.ContentHandling;
 using RazorPageBlackpoolWebsite.Core.Services.ContentProcessing.Interfaces;
@@ -13,7 +14,6 @@ using RazorPageBlackpoolWebsite.Helpers.Html;
 using RazorPageBlackpoolWebsite.Helpers.Interfaces;
 using RazorPageBlackpoolWebsite.Helpers.Renderers;
 using RazorPageBlackpoolWebsite.Helpers.Renderers.Components;
-using RazorPageBlackpoolWebsite.Helpers.Serialisation;
 using RazorPageBlackpoolWebsite.Helpers.Wrappers;
 using RazorPageBlackpoolWebsite.Middleware;
 using RazorPageBlackpoolWebsite.Services;
@@ -24,6 +24,8 @@ using RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers;
 using RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
 using RazorPageBlackpoolWebsite.Constants.Interfaces;
 using RazorPageBlackpoolWebsite.Configuration;
+
+using SerializationHelperImpl = RazorPageBlackpoolWebsite.Helpers.Serialisation.SerializationHelper;
 
 // Load environment variables FIRST.
 // LoadOptions(false) = do NOT overwrite variables that are already set
@@ -71,7 +73,7 @@ builder.Services.AddScoped(typeof(IDataService<>), typeof(ContensisDataService<>
 builder.Services.AddTransient<IContentRepository, ContensisContentRepository>();
 
 // Register helpers
-builder.Services.AddScoped<ISerializationHelper, SerializationHelper>();
+builder.Services.AddScoped<ISerializationHelper, SerializationHelperImpl>();
 builder.Services.AddScoped<ICanvasPanelHelper, CanvasPanelHelperWrapper>();
 builder.Services.AddScoped<IPanelHelper, PanelHelperWrapper>();
 builder.Services.AddScoped<IParagraphHelper, ParagraphHelperWrapper>();
@@ -159,6 +161,21 @@ builder.Services.AddMemoryCache(options =>
 });
 
 var app = builder.Build();
+
+// ─────────────────────────────────────────────────────────────────────
+// WIRE UP MALFORMED-JSON DIAGNOSTICS
+//
+// The SafeDeserialize/SafeParse helpers, SerializationHelper, and every
+// ContentHandling handler report malformed JSON via JsonDiagnostics.Report(...).
+// They can't take ILogger directly (some are static, some are extension methods),
+// so they use a static hook instead. Without this wiring, every Report call
+// across ~30 files is a silent no-op — and malformed content stays invisible.
+// ─────────────────────────────────────────────────────────────────────
+JsonDiagnostics.OnMalformedJson = msg =>
+{
+    var logger = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("JsonDiagnostics");
+    logger.LogWarning("{Message}", msg);
+};
 
 app.Use(async (context, next) =>
 {

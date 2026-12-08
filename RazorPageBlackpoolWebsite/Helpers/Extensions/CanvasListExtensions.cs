@@ -60,8 +60,6 @@ namespace RazorPageBlackpoolWebsite.Helpers.Extensions
                 var fragments = new List<string>();
                 foreach (var fragment in complex.Fragments)
                 {
-                    // ADD THIS LINE
-                    System.Diagnostics.Debug.WriteLine($"[Extract] fragment: {fragment.GetType().Name}, Text={fragment.Text}");
                     if (fragment is TextFragment text)
                     {
                         fragments.Add(text.Text ?? string.Empty);
@@ -80,9 +78,7 @@ namespace RazorPageBlackpoolWebsite.Helpers.Extensions
                     }
                     else if (fragment is ListFragment nestedList)
                     {
-                        // ── NEW: recurse into nested lists ──
-                        // ADD THIS LINE
-                        System.Diagnostics.Debug.WriteLine($"[Extract] ListFragment found! Items={nestedList.Items?.Count ?? -1}");
+                        // Recurse into nested lists.
                         var nested = new CanvasListBlock
                         {
                             Value = nestedList.Items,
@@ -106,13 +102,34 @@ namespace RazorPageBlackpoolWebsite.Helpers.Extensions
 
         public static CanvasListBlock? DeserializeListBlock(string json)
         {
-            var settings = new JsonSerializerSettings
-            {
-                Converters = new List<JsonConverter> { new ValueConverter() },
-                NullValueHandling = NullValueHandling.Ignore
-            };
+            if (string.IsNullOrWhiteSpace(json))
+                return null;
 
-            return JsonConvert.DeserializeObject<CanvasListBlock>(json, settings);
+            // Guard: reject anything that doesn't start like a JSON value.
+            // Caller falls back to HTML when this returns null.
+            var first = json.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
+            {
+                return null;
+            }
+
+            try
+            {
+                var settings = new JsonSerializerSettings
+                {
+                    Converters = new List<JsonConverter> { new ValueConverter() },
+                    NullValueHandling = NullValueHandling.Ignore
+                };
+
+                return JsonConvert.DeserializeObject<CanvasListBlock>(json, settings);
+            }
+            catch (JsonException)
+            {
+                Content.Modelling.Helpers.JsonDiagnostics.Report("CanvasListExtensions.DeserializeListBlock", json);
+                return null;
+            }
         }
     }
 }

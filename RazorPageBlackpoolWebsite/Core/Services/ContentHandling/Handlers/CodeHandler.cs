@@ -1,6 +1,8 @@
 ﻿using Content.Modelling.Models.Canvas.Code;
 using Content.Modelling.Models.GenericTypes;
+using Content.Modelling.Helpers;
 using Microsoft.AspNetCore.Html;
+using Newtonsoft.Json;
 using RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
 using RazorPageBlackpoolWebsite.Helpers;
 using RazorPageBlackpoolWebsite.Helpers.Wrappers;
@@ -23,6 +25,18 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
         public async Task<IHtmlContent> HandleAsync(SerialisedItem item)
         {
             var htmlContent = new HtmlContentBuilder();
+
+            if (string.IsNullOrWhiteSpace(item?.Content))
+                return htmlContent;
+
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = item.Content.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
+            {
+                return htmlContent;
+            }
 
             try
             {
@@ -61,7 +75,6 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
                             break;
                     }
 
-
                     // Add line breaks after the code block
                     htmlContent.AppendHtml("<br /><br />");
                 }
@@ -71,6 +84,10 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
                     htmlContent.AppendHtml($"<!-- Error item is null -->");
                 }
             }
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("CodeHandler", item.Content);
+            }
             catch (Exception ex)
             {
                 htmlContent.AppendHtml($"<!-- Error processing Code Handler: {ex.Message} -->");
@@ -79,5 +96,4 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
             return htmlContent;
         }
     }
-
 }

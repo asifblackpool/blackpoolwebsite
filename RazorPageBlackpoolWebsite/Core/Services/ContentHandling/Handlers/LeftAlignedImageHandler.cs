@@ -2,6 +2,7 @@
 using Content.Modelling.Models.Canvas.Images.Base;
 using Content.Modelling.Models.GenericTypes;
 using Content.Modelling.Models.Canvas.Images;
+using Content.Modelling.Helpers;
 using Microsoft.AspNetCore.Html;
 using Newtonsoft.Json;
 using RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
@@ -28,8 +29,17 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
 
         public async Task<IHtmlContent> HandleAsync(SerialisedItem item)
         {
-            if (item?.Content == null)
+            if (string.IsNullOrWhiteSpace(item?.Content))
                 return HtmlString.Empty;
+
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = item.Content.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
+            {
+                return HtmlString.Empty;
+            }
 
             try
             {
@@ -52,6 +62,11 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
                 }
 
                 return result != null ? new HtmlString(result.ToHtml()) : HtmlString.Empty;
+            }
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("LeftAlignedImageHandler", item.Content);
+                return HtmlString.Empty;
             }
             catch (Exception ex)
             {

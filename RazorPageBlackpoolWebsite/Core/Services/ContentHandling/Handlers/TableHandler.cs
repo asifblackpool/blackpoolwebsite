@@ -1,6 +1,7 @@
 ﻿using Content.Modelling.Models.Canvas.Helpers;
 using Content.Modelling.Models.Canvas.Tables;
 using Content.Modelling.Models.GenericTypes;
+using Content.Modelling.Helpers;
 using Microsoft.AspNetCore.Html;
 using Newtonsoft.Json;
 using RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
@@ -29,6 +30,18 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
         {
             var htmlContent = new HtmlContentBuilder();
 
+            if (string.IsNullOrWhiteSpace(item.Content))
+                return htmlContent;
+
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = item.Content.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
+            {
+                return htmlContent;
+            }
+
             try
             {
                 // Configure JSON serializer settings
@@ -54,6 +67,10 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
                         htmlContent.AppendHtml(decodedHtml);
                     }
                 }
+            }
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("TableHandler", item.Content);
             }
             catch (Exception ex)
             {

@@ -1248,7 +1248,8 @@ body {
     scroll-behavior: smooth;
     text-rendering: optimizeSpeed;
     line-height: 1.5;
-    background-color: var(--color-background-base)
+    background-color: var(--color-background-base);
+    overflow-x:clip !important;
 }
 
 ul[class], ol[class] {

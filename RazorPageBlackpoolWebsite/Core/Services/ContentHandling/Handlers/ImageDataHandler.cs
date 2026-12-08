@@ -1,5 +1,6 @@
 ﻿using Content.Modelling.Models.Canvas.Images;
 using Content.Modelling.Models.GenericTypes;
+using Content.Modelling.Helpers;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Newtonsoft.Json;
@@ -25,6 +26,17 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
 
         public async Task<IHtmlContent> HandleAsync(SerialisedItem item)
         {
+            if (string.IsNullOrWhiteSpace(item.Content))
+                return HtmlString.Empty;
+
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = item.Content.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
+            {
+                return HtmlString.Empty;
+            }
 
             try
             {
@@ -45,12 +57,15 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
 
                 return container;
             }
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("ImageDataHandler", item.Content);
+                return HtmlString.Empty;
+            }
             catch (Exception ex)
             {
                 return new HtmlString(ex.Message);
             }
-
         }
     }
 }
-

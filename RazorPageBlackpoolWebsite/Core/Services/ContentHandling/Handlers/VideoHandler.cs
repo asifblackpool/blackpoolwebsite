@@ -1,7 +1,9 @@
 ﻿using Content.Modelling.Models.Canvas.Quote;
 using Content.Modelling.Models.Components;
 using Content.Modelling.Models.GenericTypes;
+using Content.Modelling.Helpers;
 using Microsoft.AspNetCore.Html;
+using Newtonsoft.Json;
 using RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
 using RazorPageBlackpoolWebsite.Helpers;
 using RazorPageBlackpoolWebsite.Helpers.Html;
@@ -26,6 +28,18 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
         {
             var htmlContent = new HtmlContentBuilder();
 
+            if (string.IsNullOrWhiteSpace(item?.Content))
+                return htmlContent;
+
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = item.Content.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
+            {
+                return htmlContent;
+            }
+
             try
             {
                 // Deserialize the quote content
@@ -37,14 +51,14 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
 
                     htmlContent.AppendHtml(string.Format("<h2>{0}</h2>", video.Title));
 
-                    if (video.Text != null) 
-                    { 
+                    if (video.Text != null)
+                    {
                         htmlContent.AppendHtml("<div class='row equal zero-margin-all'>");
                         htmlContent.AppendHtml(string.Format("<div class='col-md-12 col-sm-12 col-xs-12 zero-pad-all clearfix'>{0}</div>", video.Text));
                         htmlContent.AppendHtml("</div>");
                     }
 
-                    if (video.Url != null) 
+                    if (video.Url != null)
                     {
                         //htmlContent.AppendVideoEmbed(video.Url);
 
@@ -55,6 +69,10 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
                 {
                     htmlContent.AppendHtml("<!-- Error: Video content is null -->");
                 }
+            }
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("VideoHandler", item.Content);
             }
             catch (Exception ex)
             {

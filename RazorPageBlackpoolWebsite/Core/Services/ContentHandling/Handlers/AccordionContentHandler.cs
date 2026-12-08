@@ -1,7 +1,9 @@
 ﻿using Content.Modelling.Constants;
 using Content.Modelling.Models.Components;
 using Content.Modelling.Models.GenericTypes;
+using Content.Modelling.Helpers;
 using Microsoft.AspNetCore.Html;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
 using RazorPageBlackpoolWebsite.Helpers.Interfaces;
@@ -28,8 +30,17 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
 
         public Task<IHtmlContent> HandleAsync(SerialisedItem item)
         {
-            if (string.IsNullOrEmpty(item.Content))
+            if (string.IsNullOrWhiteSpace(item.Content))
                 return Task.FromResult<IHtmlContent>(HtmlString.Empty);
+
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = item.Content.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
+            {
+                return Task.FromResult<IHtmlContent>(HtmlString.Empty);
+            }
 
             try
             {
@@ -67,6 +78,11 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
 
                 var html = _accordionRenderer.RenderGovUkAccordion(accordionTitle, allItems, options);
                 return Task.FromResult(html);
+            }
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("AccordionContentHandler", item.Content);
+                return Task.FromResult<IHtmlContent>(HtmlString.Empty);
             }
             catch
             {

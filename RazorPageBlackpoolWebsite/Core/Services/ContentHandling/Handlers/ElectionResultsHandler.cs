@@ -1,4 +1,4 @@
-﻿using content.modelling.Models.Components;
+﻿using Content.Modelling.Models.Components;
 using Content.Modelling.Models.Components;
 using Content.Modelling.Models.GenericTypes;
 using Microsoft.AspNetCore.Html;
@@ -204,7 +204,7 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
             sb.AppendLine("        '/static/SiteElements/ChannelShift/scripts/bundles/chart.bundle.min.js',");
             sb.AppendLine("        '/static/SiteElements/ChannelShift/scripts/services/chart/chartservices.js',");
             sb.AppendLine("        '/static/SiteElements/ChannelShift/scripts/services/elections/electionservices.js',");
-            sb.AppendLine("        '/static/SiteElements/ChannelShift/scripts/services/accordion/accordionservices.js'");
+            sb.AppendLine("        '/static/SiteElements/ChannelShift/scripts/services/accordionservices.js'");
             sb.AppendLine("    ];");
             sb.AppendLine("");
             sb.AppendLine("    // Load sequentially to preserve dependency order");

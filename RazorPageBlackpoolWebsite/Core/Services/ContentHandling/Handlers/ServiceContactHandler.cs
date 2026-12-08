@@ -1,5 +1,6 @@
 ﻿using Content.Modelling.Models.GenericTypes;
 using Content.Modelling.Models.Components;
+using Content.Modelling.Helpers;
 using Microsoft.AspNetCore.Html;
 using Newtonsoft.Json;
 using RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
@@ -20,12 +21,23 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
 
         string IContentHandler.ContentType => throw new NotImplementedException();
 
-    
         public bool CanHandle(string className) => className == typeof(ServiceContact).Name;
 
         public async Task<IHtmlContent> HandleAsync(SerialisedItem item)
         {
             var htmlContent = new HtmlContentBuilder();
+
+            if (string.IsNullOrWhiteSpace(item?.Content))
+                return htmlContent;
+
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = item.Content.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
+            {
+                return htmlContent;
+            }
 
             try
             {
@@ -46,6 +58,10 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
                 {
                     htmlContent.AppendHtml("<!-- Error: Service Contact is null -->");
                 }
+            }
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("ServiceContactHandler", item.Content);
             }
             catch (Exception ex)
             {

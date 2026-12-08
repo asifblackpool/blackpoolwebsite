@@ -84,7 +84,7 @@ namespace RazorPageBlackpoolWebsite.Services
         /// the tree further. Prevents a single pathological page from
         /// exhausting the container heap.
         /// </summary>
-        private const long MaxHydratedBytes = 3_000_000;   // 3 MB
+        private const long MaxHydratedBytes = 1_000_000;   // 1 MB (was 3 MB)
 
         /// <summary>
         /// Hard cap on how much a single resolved entry may contribute to the
@@ -120,9 +120,8 @@ namespace RazorPageBlackpoolWebsite.Services
             if (_cache.TryGetValue(cacheKey, out CmsNode? cached) && cached != null)
                 return cached;
 
-            var node = await _contensisClient.Nodes.GetByPathAsync(path, entryFields: null, entryLinkDepth: 0);
-
-            //var node = await _contensisClient.Nodes.GetByPathAsync(path,entryFields: new[] { "title" }, entryLinkDepth: 0, allowPartialMatch: false);
+            var node = await _contensisClient.Nodes.GetByPathAsync(
+                path, entryFields: null, entryLinkDepth: 0);
 
             if (node == null) return null;
 
@@ -133,39 +132,54 @@ namespace RazorPageBlackpoolWebsite.Services
 
             var entryJson = JObject.FromObject(entry);
 
-            if (entryJson["canvas"] != null)
+            // FIX 4: measure canvas BEFORE hydrating. If it's already huge,
+            // skip hydration entirely — a degraded-but-working page is
+            // better than an OOM.
+            if (entryJson["canvas"] is JToken canvasToken)
             {
-                async Task<JObject?> Resolver(Guid id) => await ResolveEntryAsync(id);
+                var canvasBytes = System.Text.Encoding.UTF8.GetByteCount(
+                    canvasToken.ToString(Formatting.None));
 
-                await CanvasHydrator.HydrateAsync(
-                    entryJson,
-                    Resolver,
-                    maxDepth: MaxHydrationDepth,
-                    maxResolvedBytes: MaxHydratedBytes);
-
-                // Diagnostic: only report stubs that are GENUINELY unresolved —
-                // i.e. a _inlineEntry whose value has nothing but a "sys" block.
-                // A successfully resolved entry for a non-page content type
-                // (e.g. accordion) has no "canvas" field, so we can't rely on
-                // that; instead we treat "value contains only sys" as the stub
-                // signature. This is the early-warning for a content type that
-                // has been added to the canvas without its fields being added
-                // to EntryFields.
-                var trulyUnresolved = entryJson.Descendants()
-                    .OfType<JObject>()
-                    .Where(o => o["type"]?.ToString() == "_inlineEntry")
-                    .Where(o => o["value"] is JObject v
-                             && v["sys"]?["id"] != null
-                             && v.Count == 1)   // only "sys" → still a stub
-                    .Select(o => o["value"]!["sys"]!["id"]!.ToString())
-                    .Distinct()
-                    .ToList();
-
-                if (trulyUnresolved.Count > 0)
+                if (canvasBytes > MaxSingleEntryBytes)
                 {
                     _logger.LogWarning(
-                        "Entry {EntryId} left {Count} inline stubs genuinely unresolved after hydration: {Ids}",
-                        entryId, trulyUnresolved.Count, string.Join(",", trulyUnresolved));
+                        "Entry {EntryId}: canvas is {Size} bytes — skipping " +
+                        "hydration to stay within memory budget.",
+                        entryId, canvasBytes);
+                }
+                else
+                {
+                    async Task<JObject?> Resolver(Guid id) => await ResolveEntryAsync(id);
+
+                    await CanvasHydrator.HydrateAsync(
+                        entryJson,
+                        Resolver,
+                        maxDepth: MaxHydrationDepth,
+                        maxResolvedBytes: MaxHydratedBytes);
+
+                    // FIX 1: bounded diagnostic — only direct canvas children,
+                    // never Descendants(). O(canvas blocks), not O(all tokens).
+                    if (entryJson["canvas"] is JArray canvasArray)
+                    {
+                        var stubIds = canvasArray
+                            .OfType<JObject>()
+                            .Where(o => o["type"]?.ToString() == "_inlineEntry")
+                            .Select(o => o["value"] as JObject)
+                            .Where(v => v != null
+                                     && v.Count == 1
+                                     && v["sys"]?["id"] != null)
+                            .Select(v => v!["sys"]!["id"]!.ToString())
+                            .Distinct()
+                            .ToList();
+
+                        if (stubIds.Count > 0)
+                        {
+                            _logger.LogWarning(
+                                "Entry {EntryId} left {Count} inline stubs unresolved " +
+                                "after hydration: {Ids}",
+                                entryId, stubIds.Count, string.Join(",", stubIds));
+                        }
+                    }
                 }
             }
 
@@ -184,7 +198,9 @@ namespace RazorPageBlackpoolWebsite.Services
                 EntryJson = entryJsonString
             };
 
-            _cache.Set(cacheKey, result, CacheOptions(entryJsonString.Length));
+            // FIX 3: pass real UTF-8 bytes to the cache, not char count.
+            _cache.Set(cacheKey, result, CacheOptions(
+                System.Text.Encoding.UTF8.GetByteCount(entryJsonString)));
             return result;
         }
 
@@ -276,10 +292,6 @@ namespace RazorPageBlackpoolWebsite.Services
                     fields: effectiveFields,
                     linkDepth: 0);
 
-                // Guard: if the entry came back with only a "sys" block, its
-                // content type has no fields listed in EntryFields. That entry
-                // will render as an empty/stub entry — surface it here rather
-                // than letting it fail silently four layers downstream.
                 if (entry != null)
                 {
                     var probe = JObject.FromObject(entry);
@@ -295,13 +307,22 @@ namespace RazorPageBlackpoolWebsite.Services
 
                 return entry;
             }
+            // FIX 5: don't rethrow OOM — degrade instead of cascading.
             catch (OutOfMemoryException)
             {
                 _logger.LogError(
                     "OutOfMemoryException resolving Contensis entry {EntryId}. " +
-                    "Failing fast to avoid cascading failure.",
+                    "Returning null so the page can render without this entry.",
                     entryId);
-                throw;
+
+                var ctx = _httpContextAccessor.HttpContext;
+                if (ctx is not null)
+                {
+                    ctx.Items["CmsError"] =
+                        $"Entry {entryId} could not be resolved due to memory pressure.";
+                }
+
+                return null;
             }
             catch (Exception ex)
             {
@@ -350,16 +371,18 @@ namespace RazorPageBlackpoolWebsite.Services
             var json = JObject.FromObject(entry);
             var jsonString = json.ToString(Formatting.None);
 
-            if (jsonString.Length > MaxSingleEntryBytes)
+            // FIX 2: real UTF-8 byte count, not String.Length.
+            var jsonBytes = System.Text.Encoding.UTF8.GetByteCount(jsonString);
+            if (jsonBytes > MaxSingleEntryBytes)
             {
                 _logger.LogWarning(
                     "Contensis entry {EntryId} is very large ({Size} bytes). " +
                     "Not caching; consider splitting this entry in the CMS.",
-                    entryId, jsonString.Length);
+                    entryId, jsonBytes);
                 return json;
             }
 
-            _cache.Set(cacheKey, jsonString, CacheOptions(jsonString.Length));
+            _cache.Set(cacheKey, jsonString, CacheOptions(jsonBytes));
             return json;
         }
 

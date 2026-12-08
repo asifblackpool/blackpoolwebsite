@@ -1,7 +1,9 @@
 ﻿using Content.Modelling.Models.Components;
 using Content.Modelling.Models.GenericTypes;
+using Content.Modelling.Helpers;
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Newtonsoft.Json;
 using RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
 using RazorPageBlackpoolWebsite.Helpers.Interfaces;
 using RazorPageBlackpoolWebsite.Helpers.Wrappers;
@@ -33,16 +35,40 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
 
         public async Task<IHtmlContent> HandleAsync(SerialisedItem item, ViewContext viewContext)
         {
-            var model = await _serializer.DeserializeAsync<PrivacyNoticesAccordionComponent>(item);
+            if (string.IsNullOrWhiteSpace(item?.Content))
+                return HtmlString.Empty;
 
-            if (model == null
-                || string.IsNullOrWhiteSpace(model.Title)
-                || string.IsNullOrWhiteSpace(model.Label))
+            // Guard: reject anything that doesn't start like a JSON value.
+            var first = item.Content.TrimStart()[0];
+            if (first != '{' && first != '[' && first != '"'
+                && first != 't' && first != 'f' && first != 'n'
+                && first != '-' && !char.IsDigit(first))
             {
                 return HtmlString.Empty;
             }
 
-            return await _renderer.RenderAsync(model.Title, model.Label, viewContext);
+            try
+            {
+                var model = await _serializer.DeserializeAsync<PrivacyNoticesAccordionComponent>(item);
+
+                if (model == null
+                    || string.IsNullOrWhiteSpace(model.Title)
+                    || string.IsNullOrWhiteSpace(model.Label))
+                {
+                    return HtmlString.Empty;
+                }
+
+                return await _renderer.RenderAsync(model.Title, model.Label, viewContext);
+            }
+            catch (JsonException)
+            {
+                JsonDiagnostics.Report("PrivacyNoticesAccordionHandler", item.Content);
+                return HtmlString.Empty;
+            }
+            catch
+            {
+                return HtmlString.Empty;
+            }
         }
     }
 }
