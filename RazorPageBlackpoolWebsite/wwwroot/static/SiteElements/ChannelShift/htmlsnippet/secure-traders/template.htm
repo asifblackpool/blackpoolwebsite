@@ -1,0 +1,42 @@
+﻿  <!-- Header -->
+<include src="components/header.html"></include>
+
+<!-- Jumbotron (breadcrumb, title, search bar, saved searches) -->
+<include src="components/jumbotron.html"></include>
+
+<!-- Two-column finder -->
+<div class="pcg-service-finder">
+    <aside class="pcg-service-finder__sidebar">
+        <include src="components/filter-panel.html"></include>
+    </aside>
+
+    <main class="pcg-service-finder__content" id="main-content">
+        <include src="components/results-panel.html"></include>
+    </main>
+</div>
+
+<!-- Footer -->
+<include src="components/footer.html"></include>
+
+<script type="text/javascript">
+
+    document.addEventListener("DOMContentLoaded", async () => {
+        const nodes = document.querySelectorAll("include[src]");
+
+        await Promise.all([...nodes].map(async (node) => {
+            const src = node.getAttribute("src");
+            try {
+                const res = await fetch(src);
+                if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+                node.outerHTML = await res.text();
+            } catch (err) {
+                console.error(`Include failed: ${src}`, err);
+                node.outerHTML = `<!-- include failed: ${src} -->`;
+            }
+        }));
+
+        // Let app.js know the DOM is fully composed
+        document.dispatchEvent(new CustomEvent("includes:ready"));
+    });
+</script>
+<script src="~/static/js/secure-traders/app.js"></script>

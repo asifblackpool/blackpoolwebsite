@@ -1,0 +1,301 @@
+﻿<!-- pcg-filter-panel.html -->
+<aside class="pcg-filter" aria-label="Filter services">
+    <div class="pcg-filter__content">
+
+        <!-- Category -->
+        <fieldset class="pcg-category">
+            <legend class="pcg-category__title">Category</legend>
+            <ul class="pcg-category__list">
+                <li>
+                    <label class="pcg-custom-checkbox">
+                        <input type="checkbox" name="category" value="6DAE0D6F-B1FF-4276-9850-B35500C5DB50">
+                        <span class="pcg-custom-checkbox__text">Adults</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="pcg-custom-checkbox">
+                        <input type="checkbox" name="category" value="6F3E2EBB-F5BD-4DB8-91D9-B35500C5DB50">
+                        <span class="pcg-custom-checkbox__text">Children, Young People and Families</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="pcg-custom-checkbox">
+                        <input type="checkbox" name="category" value="8FE3B36E-8E7D-486D-9B28-B35601034489">
+                        <span class="pcg-custom-checkbox__text">Community</span>
+                    </label>
+                </li>
+                <li>
+                    <label class="pcg-custom-checkbox">
+                        <input type="checkbox" name="category" value="156BE32B-37F1-4044-81EB-B35500C5DB50">
+                        <span class="pcg-custom-checkbox__text">Special Educational Needs and Disabilities (SEND)</span>
+                    </label>
+                </li>
+            </ul>
+        </fieldset>
+        <hr>
+        <!-- Location / postcode -->
+        <fieldset class="pcg-postcode-search">
+            <legend class="pcg-postcode-search__title">Location</legend>
+
+            <div class="pcg-postcode-search__row">
+                <div class="pcg-postcode-search__wrapper">
+                    <label class="pcg-postcode-search__label" for="postcode-input">Enter Postcode</label>
+                    <input class="pcg-postcode-search__input" id="postcode-input" name="postcode"
+                           placeholder="Postcode" type="text" autocomplete="postal-code">
+                </div>
+                <div class="pcg-postcode-search__wrapper">
+                    <label class="pcg-postcode-search__label" for="distance-input">Select radius</label>
+                    <select class="pcg-postcode-search__select" id="distance-input" name="distance">
+                        <option value="1609">1 mile</option>
+                        <option value="3218">3 miles</option>
+                        <option value="4828">5 miles</option>
+                        <option value="8046">10 miles</option>
+                        <option value="16093">20 miles</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="pcg-postcode-search__btn pcg-main-button" type="submit">Apply Location</button>
+            <button class="pcg-postcode-search__btn pcg-postcode-search__btn--map pcg-secondary-button"
+                    type="button" aria-label="Show map">
+                Show map
+            </button>
+        </fieldset>
+
+        <div class="pcg-filter__map" hidden></div>
+        <hr>
+        <!-- Facet filters (collapsible groups) -->
+        <fieldset class="pcg-search-filter">
+            <legend class="pcg-search-filter__title">Filters</legend>
+            <button class="pcg-search-filter__mobile-btn" type="button" aria-expanded="false">Filters</button>
+            <ul class="pcg-search-filter__list">
+                <!-- Age -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Age</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item">
+                                <label class="pcg-custom-checkbox"><input type="checkbox" name="age" value="2000FFB2-4C77-4735-B8A9-B35500C37910"><span class="pcg-custom-checkbox__text">18-25</span></label>
+                            </li>
+                            <li class="pcg-filter-collapsible__item">
+                                <label class="pcg-custom-checkbox"><input type="checkbox" name="age" value="6D23A236-D2AD-4D35-A3A1-B35500C37910"><span class="pcg-custom-checkbox__text">25+</span></label>
+                            </li>
+                            <li class="pcg-filter-collapsible__item">
+                                <label class="pcg-custom-checkbox"><input type="checkbox" name="age" value="94276110-D116-4F40-9DDD-B35500C37910"><span class="pcg-custom-checkbox__text">65+</span></label>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Autism and Learning Disabilities -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Autism and Learning Disabilities</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item">
+                                <label class="pcg-custom-checkbox"><input type="checkbox" name="autism-ld" value="90A01E08-54F4-4FB8-B6E7-B45E00B2F1C9"><span class="pcg-custom-checkbox__text">Autism</span></label>
+                            </li>
+                            <li class="pcg-filter-collapsible__item">
+                                <label class="pcg-custom-checkbox"><input type="checkbox" name="autism-ld" value="F60E7700-E865-49D6-B60E-B45E00B2F1C9"><span class="pcg-custom-checkbox__text">Learning Disabilities</span></label>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Care and housing -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Care and housing</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="care" value="95E89879-1738-4B46-95D2-B35601075AEA"><span class="pcg-custom-checkbox__text">Care homes</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="care" value="A9F55AFE-B01A-4E35-BBCF-B35601075AEA"><span class="pcg-custom-checkbox__text">Homelessness</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="care" value="5CBDAD76-9C41-49B0-9532-B35601075AEA"><span class="pcg-custom-checkbox__text">Nursing homes</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="care" value="518F460F-CADA-4FFB-A088-B3E000C2C330"><span class="pcg-custom-checkbox__text">Residential care</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="care" value="125253C6-4023-4508-8AB5-B35601075AEA"><span class="pcg-custom-checkbox__text">Shared Lives</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="care" value="344CC7D0-6160-4967-8456-B35601075AEA"><span class="pcg-custom-checkbox__text">Supported living</span></label></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Carers -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Carers</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="carers" value="EEAF2A1E-6106-4998-BE70-B35601077973"><span class="pcg-custom-checkbox__text">Carer support</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="carers" value="E2D3A4E3-5178-4716-B510-B35601077973"><span class="pcg-custom-checkbox__text">Short breaks</span></label></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Cost -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Cost</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="cost" value="210AD415-C3DE-4291-A421-B35500C39A3D"><span class="pcg-custom-checkbox__text">Free</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="cost" value="8C9417B6-BBEF-459C-8CE5-B35500C39A3D"><span class="pcg-custom-checkbox__text">Paid for</span></label></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Dementia -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Dementia</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="dementia" value="CD83FA3B-82F5-4569-9604-B35601079CD3"><span class="pcg-custom-checkbox__text">Activities and social groups</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="dementia" value="9FB50A98-1350-479F-AF8E-B35601079CD3"><span class="pcg-custom-checkbox__text">Dementia services</span></label></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Financial Help -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Financial Help</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="finance" value="A3F70074-3D42-4EF6-9A83-B356010E545D"><span class="pcg-custom-checkbox__text">Energy advice</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="finance" value="EA9AFEA1-8CA5-4C14-90FB-B356010E545D"><span class="pcg-custom-checkbox__text">Financial support and advice/support with bills</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="finance" value="475D98BD-0E70-4329-B5C4-B356010E545D"><span class="pcg-custom-checkbox__text">Foodbanks</span></label></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Health and Wellbeing -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Health and Wellbeing</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="health" value="675020D0-83FE-4998-AAD4-B356010E2315"><span class="pcg-custom-checkbox__text">Alcohol</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="health" value="5D8EB77D-6C2F-40A0-ABFF-B356010E2315"><span class="pcg-custom-checkbox__text">Advocacy</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="health" value="687494E6-4FB7-4830-A938-B356010E2315"><span class="pcg-custom-checkbox__text">Being active/exercise</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="health" value="5ADCC8A5-8957-4056-ABD1-B356010E2315"><span class="pcg-custom-checkbox__text">Day time support</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="health" value="A48C14F4-6CE6-4C06-B198-B356010E2315"><span class="pcg-custom-checkbox__text">Domestic abuse</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="health" value="4BBD9A13-A11E-48BE-A3DB-B356010E2315"><span class="pcg-custom-checkbox__text">Drug use</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="health" value="91E63DB2-7629-4E86-B089-B356010E2315"><span class="pcg-custom-checkbox__text">Health conditions</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="health" value="C9323B0C-3D38-4144-98D5-B356010E2315"><span class="pcg-custom-checkbox__text">Loneliness and isolation</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="health" value="F9DD57A4-D102-4ECA-A4A6-B356010E2315"><span class="pcg-custom-checkbox__text">Sexual health</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="health" value="14D69C62-A67C-4D46-89D3-B356010E2315"><span class="pcg-custom-checkbox__text">Smoking</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="health" value="2EEE3AE6-3685-4707-B022-B356010E2315"><span class="pcg-custom-checkbox__text">Weight and nutrition</span></label></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Help at Home -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Help at Home</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="home" value="80F4CC75-55D3-44D0-A544-B356010D64F7"><span class="pcg-custom-checkbox__text">Cleaning</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="home" value="282846FB-8868-46EA-988B-B356010D64F7"><span class="pcg-custom-checkbox__text">Home maintenance</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="home" value="5A08E1EE-3DB3-44A7-86F8-B356010D64F7"><span class="pcg-custom-checkbox__text">Meal delivery and shopping services</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="home" value="70F366D1-5ECD-4EC6-8009-B356010D64F7"><span class="pcg-custom-checkbox__text">Mobility, aids and equipment</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="home" value="8F0E48E1-A097-4A6E-B00A-B356010D64F7"><span class="pcg-custom-checkbox__text">Personal care and hygiene</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="home" value="E2D44516-7C5E-49DF-B5F5-B356010D64F7"><span class="pcg-custom-checkbox__text">Pets</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="home" value="65F6321A-A10B-418D-9D2E-B356010D64F7"><span class="pcg-custom-checkbox__text">Preparing for leaving hospital</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="home" value="1A25D061-E0A4-45D2-BE4D-B356010D64F7"><span class="pcg-custom-checkbox__text">Technology enabled care (TEC)</span></label></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Location (district) -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Location</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="8AD5FC06-62D6-4A2D-A508-B35500C40FE7"><span class="pcg-custom-checkbox__text">Blackburn with Darwen</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="04CAA0EA-E7FA-4DE5-8B52-B35500C40FE7"><span class="pcg-custom-checkbox__text">Blackpool</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="530A2F31-DB7F-46D9-87B9-B35500C40FE7"><span class="pcg-custom-checkbox__text">Burnley</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="003E1B83-63E2-475D-A645-B35500C40FE7"><span class="pcg-custom-checkbox__text">Chorley</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="7874C89A-DB6D-400B-AA96-B35500C40FE7"><span class="pcg-custom-checkbox__text">Fylde</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="1D7C2323-A582-45D5-872C-B35500C40FE7"><span class="pcg-custom-checkbox__text">Hyndburn</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="DFECCF58-61B2-46DF-B4E6-B35500C40FE7"><span class="pcg-custom-checkbox__text">Lancaster</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="5A03BF7D-246E-4E19-B1D9-B35500C40FE7"><span class="pcg-custom-checkbox__text">Pendle</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="8F37E5BC-EF97-49FE-837B-B35500C40FE7"><span class="pcg-custom-checkbox__text">Preston</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="6917534B-E094-422A-B88D-B35500C40FE7"><span class="pcg-custom-checkbox__text">Ribble Valley</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="27BAFD07-0B28-4CE1-A5C2-B35500C40FE7"><span class="pcg-custom-checkbox__text">Rossendale</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="63B6EC21-BAA9-4476-965D-B35500C40FE7"><span class="pcg-custom-checkbox__text">South Ribble</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="F3EAE6B0-5786-4704-A73D-B35500C40FE7"><span class="pcg-custom-checkbox__text">West Lancashire</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="district" value="2DADB240-A63C-40CC-AF86-B35500C40FE7"><span class="pcg-custom-checkbox__text">Wyre</span></label></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Mental Health -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Mental Health</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="mental" value="90E0A976-D303-4A00-AB8C-B356010DAFFC"><span class="pcg-custom-checkbox__text">Bereavement and loss</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="mental" value="1513EB4F-8E53-474C-93A0-B356010DAFFC"><span class="pcg-custom-checkbox__text">Counselling</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="mental" value="A84C207D-C981-4A05-9407-B356010DAFFC"><span class="pcg-custom-checkbox__text">Low mood/anxiety/stress/depression</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="mental" value="6533613B-D640-43B3-AE1B-B356010DAFFC"><span class="pcg-custom-checkbox__text">Social/peer groups and organisations</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="mental" value="3D49C90D-9983-4451-944D-B356010DAFFC"><span class="pcg-custom-checkbox__text">Suicide prevention</span></label></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Venue accessibility -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Venue accessibility</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="access" value="588C8195-54F7-4095-B1C3-B35500C48961"><span class="pcg-custom-checkbox__text">Accessible entrance</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="access" value="528E2BE3-928E-4EBE-A3A7-B35500C48961"><span class="pcg-custom-checkbox__text">Accessible toilets</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="access" value="087A26CE-5C31-48C9-9E47-B35500C48961"><span class="pcg-custom-checkbox__text">Assistance dogs welcome</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="access" value="A9F4775F-021C-45F3-ABAF-B35500C48961"><span class="pcg-custom-checkbox__text">Autism friendly</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="access" value="D5822B42-508F-4F34-B695-B35500C48961"><span class="pcg-custom-checkbox__text">Baby changing</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="access" value="47D8B8EF-5829-4DEF-8133-B35500C48961"><span class="pcg-custom-checkbox__text">Dementia friendly</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="access" value="B087EFB1-0CA4-4826-8E17-B35500C48961"><span class="pcg-custom-checkbox__text">Lift to all floors</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="access" value="62992B8A-9917-4D41-8FD5-B35500C48961"><span class="pcg-custom-checkbox__text">Mobility scooter access</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="access" value="F1CD3421-9C7F-450D-83DA-B35500C48961"><span class="pcg-custom-checkbox__text">Parking</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="access" value="2515F118-095D-47BE-AC4A-B35500C48961"><span class="pcg-custom-checkbox__text">Toilets</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="access" value="72AB8A13-1139-498D-8F0A-B35500C48961"><span class="pcg-custom-checkbox__text">Wheelchair access</span></label></li>
+                        </ul>
+                    </div>
+                </li>
+
+                <!-- Work and Volunteering -->
+                <li class="pcg-search-filter__item">
+                    <div class="pcg-filter-collapsible">
+                        <button class="pcg-filter-collapsible__btn" type="button" aria-expanded="false">
+                            <span class="pcg-filter-collapsible__label">Work and Volunteering</span>
+                        </button>
+                        <ul class="pcg-filter-collapsible__content">
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="work" value="0F200A7E-CAD7-4E0C-A7AA-B356010E81D5"><span class="pcg-custom-checkbox__text">Education and training</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="work" value="EBB8C7D1-4753-4AF7-B189-B356010E81D5"><span class="pcg-custom-checkbox__text">Paid work</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="work" value="60574F6D-4C8C-45B9-9660-B45E00B2BB24"><span class="pcg-custom-checkbox__text">Upskilling</span></label></li>
+                            <li class="pcg-filter-collapsible__item"><label class="pcg-custom-checkbox"><input type="checkbox" name="work" value="1425F390-CE84-416E-BB59-B356010E81D5"><span class="pcg-custom-checkbox__text">Volunteering</span></label></li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
+        </fieldset>
+        <button class="pcg-filter__reset pcg-outlined-button">Reset Filters</button>
+    </div>
+</aside>

@@ -1,0 +1,82 @@
+﻿<!-- pcg-directory-jumbotron.html -->
+<div class="pcg-content-jumbotron">
+    <div class="pcg-content-jumbotron__wrapper container">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="Breadcrumb Menu">
+            <ul class="pcg-breadcrumbs">
+                <li class="pcg-breadcrumbs__item">
+                    <a href="/" class="pcg-breadcrumbs__link">Lancashire Service Finder</a>
+                </li>
+                <li class="pcg-breadcrumbs__item">
+                    <span class="pcg-breadcrumbs__link pcg-breadcrumbs__link--active" aria-current="page">
+                        Lancashire Service Finder - Directory
+                    </span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Page title -->
+        <h1 class="pcg-content-jumbotron__title">Lancashire Service Finder - Directory</h1>
+
+        <!-- Search + saved searches row -->
+        <div class="pcg-content-jumbotron__row">
+
+            <!-- Search form -->
+            <form class="pcg-search-bar pcg-content-jumbotron__search"
+                  id="search-context"
+                  action="/lancashire-service-finder-directory/"
+                  method="get">
+                <input id="searchText"
+                       name="searchText"
+                       type="text"
+                       class="pcg-search-bar__input"
+                       aria-label="Search Lancashire Service Finder"
+                       placeholder="Search Lancashire Service Finder">
+                <button type="submit" class="pcg-main-button pcg-search-bar__btn">Search</button>
+            </form>
+
+            <!-- Saved searches bar -->
+            <div class="pcg-saved-search pcg-content-jumbotron__saved-search">
+                <div class="pcg-saved-search__item">
+
+                    <button class="pcg-outlined-button pcg-saved-search__button" type="button">
+                        Save this search
+                    </button>
+
+                    <!-- Popover (hidden until triggered) -->
+                    <div class="pcg-search-popover pcg-saved-search__popover" hidden>
+                        <h2 class="pcg-search-popover__title">Search</h2>
+
+                        <div class="pcg-search-popover__wrapper">
+                            <label class="pcg-search-popover__label" for="search-name">Search title</label>
+                            <input class="pcg-search-popover__input"
+                                   id="search-name"
+                                   type="text"
+                                   placeholder="Give you search a name">
+                        </div>
+
+                        <div class="pcg-search-popover__wrapper">
+                            <label class="pcg-search-popover__label" for="search-description">Search description</label>
+                            <textarea class="pcg-search-popover__input"
+                                      id="search-description"
+                                      cols="30"
+                                      rows="3"
+                                      placeholder="Give your search a description"></textarea>
+                        </div>
+
+                        <div class="pcg-search-popover__actions">
+                            <button class="pcg-search-popover__button pcg-main-button" type="button">Save</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="pcg-outlined-button pcg-saved-search__button" type="button">
+                    View saved searches
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

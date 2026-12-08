@@ -1,0 +1,207 @@
+﻿<!-- pcg-results-panel.html -->
+<section class="pcg-results" aria-label="Search results">
+
+    <!-- ============ HEADER / SUMMARY BAR ============ -->
+    <header class="pcg-results__header">
+        <h1 class="pcg-results__title">Search results</h1>
+        <p class="pcg-results__count"><strong>916</strong> results found</p>
+
+        <div class="pcg-results__toolbar">
+            <div class="pcg-results__sort">
+                <label class="pcg-results__sort-label" for="sort-select">Sort by</label>
+                <select class="pcg-results__sort-select" id="sort-select" name="sort">
+                    <option value="rank;asc" selected>Relevance</option>
+                    <option value="name;asc">Name (A–Z)</option>
+                    <option value="distance;asc">Distance (nearest)</option>
+                </select>
+            </div>
+
+            <div class="pcg-results__view-toggle" role="group" aria-label="View mode">
+                <button class="pcg-results__view-btn is-active" type="button" aria-pressed="true" aria-label="List view">List</button>
+                <button class="pcg-results__view-btn" type="button" aria-pressed="false" aria-label="Map view">Map</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ ACTIVE FILTER CHIPS ============ -->
+    <div class="pcg-results__active-filters" aria-label="Active filters">
+        <span class="pcg-results__active-label">Active filters:</span>
+        <button class="pcg-chip" type="button">
+            Adults <span class="pcg-chip__remove" aria-hidden="true">&times;</span>
+            <span class="pcg-visually-hidden">Remove filter</span>
+        </button>
+        <button class="pcg-chip" type="button">
+            Within 1 mile <span class="pcg-chip__remove" aria-hidden="true">&times;</span>
+            <span class="pcg-visually-hidden">Remove filter</span>
+        </button>
+        <button class="pcg-results__clear-all" type="button">Clear all</button>
+    </div>
+
+    <!-- ============ RESULTS LIST ============ -->
+    <ol class="pcg-results__list">
+
+        <!-- ---------- Result item ---------- -->
+        <li class="pcg-result">
+            <article class="pcg-result__card">
+
+                <div class="pcg-result__main">
+                    <h2 class="pcg-result__title">
+                        <a class="pcg-result__link" href="/service/woodlands">Woodlands</a>
+                    </h2>
+
+                    <p class="pcg-result__distance">0.4 miles away</p>
+
+                    <p class="pcg-result__description">
+                        Woodlands is a purpose-built single-storey home for older people situated
+                        between Burnley and the Ribble Valley, offering residential care in a
+                        peaceful setting.
+                    </p>
+
+                    <!-- Contact details -->
+                    <ul class="pcg-result__contact">
+                        <li class="pcg-result__contact-item">
+                            <span class="pcg-result__contact-icon" aria-hidden="true">&#9742;</span>
+                            <a class="pcg-result__contact-link" href="tel:01234567890">01234 567890</a>
+                        </li>
+                        <li class="pcg-result__contact-item">
+                            <span class="pcg-result__contact-icon" aria-hidden="true">&#9993;</span>
+                            <a class="pcg-result__contact-link" href="mailto:enquiries@woodlands.example">enquiries@woodlands.example</a>
+                        </li>
+                        <li class="pcg-result__contact-item">
+                            <span class="pcg-result__contact-icon" aria-hidden="true">&#127968;</span>
+                            <span class="pcg-result__contact-text">123 Example Street, Burnley, BB10 1AA</span>
+                        </li>
+                        <li class="pcg-result__contact-item">
+                            <span class="pcg-result__contact-icon" aria-hidden="true">&#127760;</span>
+                            <a class="pcg-result__contact-link" href="https://example.org" target="_blank" rel="noopener">Visit website</a>
+                        </li>
+                    </ul>
+
+                    <!-- Tags / categories -->
+                    <ul class="pcg-result__tags">
+                        <li class="pcg-result__tag">Care homes</li>
+                        <li class="pcg-result__tag">Residential care</li>
+                        <li class="pcg-result__tag">65+</li>
+                    </ul>
+                </div>
+
+                <!-- Favourite / actions -->
+                <div class="pcg-result__actions">
+                    <button class="pcg-result__favourite" type="button" aria-pressed="false">
+                        <span class="pcg-result__favourite-icon" aria-hidden="true">&#9734;</span>
+                        <span class="pcg-result__favourite-text">Save</span>
+                    </button>
+                    <a class="pcg-result__details-btn" href="/service/woodlands">View details</a>
+                </div>
+
+            </article>
+        </li>
+        <!-- ---------- /Result item ---------- -->
+        <!-- ---------- Result item ---------- -->
+        <li class="pcg-result">
+            <article class="pcg-result__card">
+                <div class="pcg-result__main">
+                    <h2 class="pcg-result__title">
+                        <a class="pcg-result__link" href="/service/woodside">Woodside</a>
+                    </h2>
+                    <p class="pcg-result__distance">0.7 miles away</p>
+                    <p class="pcg-result__description">
+                        A community day service supporting adults with learning disabilities to
+                        build confidence, skills and friendships.
+                    </p>
+                    <ul class="pcg-result__contact">
+                        <li class="pcg-result__contact-item">
+                            <span class="pcg-result__contact-icon" aria-hidden="true">&#9742;</span>
+                            <a class="pcg-result__contact-link" href="tel:01234567891">01234 567891</a>
+                        </li>
+                        <li class="pcg-result__contact-item">
+                            <span class="pcg-result__contact-icon" aria-hidden="true">&#127968;</span>
+                            <span class="pcg-result__contact-text">45 Sample Road, Burnley, BB11 2BB</span>
+                        </li>
+                    </ul>
+                    <ul class="pcg-result__tags">
+                        <li class="pcg-result__tag">Day time support</li>
+                        <li class="pcg-result__tag">Learning Disabilities</li>
+                    </ul>
+                </div>
+                <div class="pcg-result__actions">
+                    <button class="pcg-result__favourite" type="button" aria-pressed="false">
+                        <span class="pcg-result__favourite-icon" aria-hidden="true">&#9734;</span>
+                        <span class="pcg-result__favourite-text">Save</span>
+                    </button>
+                    <a class="pcg-result__details-btn" href="/service/woodside">View details</a>
+                </div>
+            </article>
+        </li>
+        <!-- ---------- /Result item ---------- -->
+        <!-- ---------- Result item ---------- -->
+        <li class="pcg-result">
+            <article class="pcg-result__card">
+                <div class="pcg-result__main">
+                    <h2 class="pcg-result__title">
+                        <a class="pcg-result__link" href="/service/the-base">The Base on Broadfield</a>
+                    </h2>
+                    <p class="pcg-result__distance">0.9 miles away</p>
+                    <p class="pcg-result__description">
+                        A welcoming community hub offering social groups, exercise classes and
+                        advice for older adults living in the local area.
+                    </p>
+                    <ul class="pcg-result__contact">
+                        <li class="pcg-result__contact-item">
+                            <span class="pcg-result__contact-icon" aria-hidden="true">&#9742;</span>
+                            <a class="pcg-result__contact-link" href="tel:01234567892">01234 567892</a>
+                        </li>
+                        <li class="pcg-result__contact-item">
+                            <span class="pcg-result__contact-icon" aria-hidden="true">&#127968;</span>
+                            <span class="pcg-result__contact-text">Broadfield Centre, Burnley, BB10 3CC</span>
+                        </li>
+                    </ul>
+                    <ul class="pcg-result__tags">
+                        <li class="pcg-result__tag">Loneliness and isolation</li>
+                        <li class="pcg-result__tag">Being active/exercise</li>
+                        <li class="pcg-result__tag">Free</li>
+                    </ul>
+                </div>
+                <div class="pcg-result__actions">
+                    <button class="pcg-result__favourite" type="button" aria-pressed="false">
+                        <span class="pcg-result__favourite-icon" aria-hidden="true">&#9734;</span>
+                        <span class="pcg-result__favourite-text">Save</span>
+                    </button>
+                    <a class="pcg-result__details-btn" href="/service/the-base">View details</a>
+                </div>
+            </article>
+        </li>
+        <!-- ---------- /Result item ---------- -->
+
+    </ol>
+
+    <!-- ============ PAGINATION ============ -->
+    <nav class="pcg-pagination" aria-label="Search results pages">
+        <ul class="pcg-pagination__list">
+            <li class="pcg-pagination__item">
+                <a class="pcg-pagination__link pcg-pagination__link--prev" href="?pageNumber=2" rel="prev">
+                    <span class="pcg-pagination__link-text">Previous</span>
+                </a>
+            </li>
+            <li class="pcg-pagination__item"><a class="pcg-pagination__link" href="?pageNumber=1">1</a></li>
+            <li class="pcg-pagination__item"><a class="pcg-pagination__link" href="?pageNumber=2">2</a></li>
+            <li class="pcg-pagination__item pcg-pagination__item--current">
+                <a class="pcg-pagination__link" href="?pageNumber=3" aria-current="page">3</a>
+            </li>
+            <li class="pcg-pagination__item"><a class="pcg-pagination__link" href="?pageNumber=4">4</a></li>
+            <li class="pcg-pagination__item"><a class="pcg-pagination__link" href="?pageNumber=5">5</a></li>
+            <li class="pcg-pagination__item">
+                <a class="pcg-pagination__link pcg-pagination__link--next" href="?pageNumber=4" rel="next">
+                    <span class="pcg-pagination__link-text">Next</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ============ FEEDBACK ============ -->
+    <div class="pcg-results__feedback">
+        <p class="pcg-results__feedback-text">Help us improve the Lancashire Service Finder</p>
+        <a class="pcg-results__feedback-link" href="/feedback">Tell us what you think</a>
+    </div>
+
+</section>
