@@ -90,4 +90,5 @@ namespace RazorPageBlackpoolWebsite.Components.Accordions
             return View(viewPath, viewModel);
         }
     }
+
 }
