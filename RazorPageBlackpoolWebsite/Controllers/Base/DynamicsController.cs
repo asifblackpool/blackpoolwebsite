@@ -22,6 +22,7 @@ namespace RazorPageBlackpoolWebsite.Controllers.Base
             _cmsClient = cmsClient;
             _viewModelFactory = viewModelFactory;
             _logger = logger;
+
         }
 
         protected async Task<IActionResult> RenderDynamicPageAsync(string sectionRoot, string slug)
