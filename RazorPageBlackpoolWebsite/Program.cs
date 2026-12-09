@@ -211,16 +211,22 @@ else
     });
 }
 
-// ─────────────────────────────────────────────────────────────────────
-// EARLY DIAGNOSTIC MIDDLEWARE
-//
-// Runs BEFORE UseContentModelling, UseStaticFiles, ClassicAssetProxy,
-// UseRewriter — i.e. everything that throws before routing. If an
-// exception happens in any of those, this catches it and logs the
-// full stack trace before UseExceptionHandler swallows it.
-//
-// TEMPORARY — remove once the 500 root cause is found.
-// ─────────────────────────────────────────────────────────────────────
+/*
+ * ─────────────────────────────────────────────────────────────────────
+ * EARLY DIAGNOSTIC MIDDLEWARE — KEPT FOR REFERENCE
+ *
+ * Originally added during the "404 becomes 500" investigation.
+ * Root cause: UseStatusCodePagesWithReExecute("/Error") re-executed
+ * without passing the status code, and ErrorController defaulted to 500.
+ * Fixed by: (1) UseStatusCodePagesWithReExecute("/Error/{0}") and
+ * (2) ErrorController preserving the passed-in status code.
+ *
+ * Exceptions are already logged by ErrorController.Index via
+ * IExceptionHandlerFeature (the LogError inside that action). This
+ * middleware was duplicating that logging — safe to disable.
+ *
+ * To re-enable: remove the opening and closing block comment markers.
+ * ─────────────────────────────────────────────────────────────────────
 app.Use(async (context, next) =>
 {
     var logger = context.RequestServices
@@ -240,6 +246,7 @@ app.Use(async (context, next) =>
         throw;
     }
 });
+*/
 
 app.UseContentModelling();
 app.UseForwardedHeaders();
@@ -257,15 +264,17 @@ app.UseRewriter(new RewriteOptions().AddRedirect("^$", siteConfig.SitePath, app.
 
 app.UseRouting();
 
-// ─────────────────────────────────────────────────────────────────────
-// AFTER-ROUTING DIAGNOSTIC MIDDLEWARE
-//
-// Runs after UseRouting() so context.GetEndpoint() returns the matched
-// controller/action. Catches exceptions from controllers, Razor pages,
-// and BreadcrumbMiddleware with the handler name in the log.
-//
-// TEMPORARY — remove once the 500 root cause is found.
-// ─────────────────────────────────────────────────────────────────────
+/*
+ * ─────────────────────────────────────────────────────────────────────
+ * AFTER-ROUTING DIAGNOSTIC MIDDLEWARE — KEPT FOR REFERENCE
+ *
+ * Same investigation as the EARLY DIAGNOSTIC block above. Added so we
+ * could see the matched endpoint name in the log when an exception
+ * occurred inside a controller / Razor page / BreadcrumbMiddleware.
+ *
+ * Exception logging is now handled by ErrorController.Index.
+ * Safe to disable. Re-enable by removing the block comment markers.
+ * ─────────────────────────────────────────────────────────────────────
 app.Use(async (context, next) =>
 {
     var logger = context.RequestServices
@@ -288,6 +297,7 @@ app.Use(async (context, next) =>
         throw;
     }
 });
+*/
 
 // Capture the original path so the error page can display it.
 app.UseErrorContext();
