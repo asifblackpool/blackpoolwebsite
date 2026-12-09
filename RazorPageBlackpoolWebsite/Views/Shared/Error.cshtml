@@ -3,7 +3,10 @@
 @inject IWebHostEnvironment Env
 
 @{
-    ViewData["Title"] = "Sorry, there is a problem";
+    var statusCode = Context.Response.StatusCode;
+    var isNotFound = statusCode == 404;
+
+    ViewData["Title"] = isNotFound ? "Page not found" : "Sorry, there is a problem";
     ViewData["PageHeading"] = "Error";
 
     var originalPath = Context.Items["OriginalPath"]?.ToString() ?? Context.Request.Path.ToString();
@@ -16,12 +19,25 @@
     @* Production / staging — friendly message only *@
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-            <h1 class="govuk-heading-l">Sorry, there is a problem</h1>
-            <p class="govuk-body">Please try again later.</p>
-            <p class="govuk-body">
-                If the problem continues, please
-                <a class="govuk-link" href="/your-council/">contact us</a>.
-            </p>
+            @if (isNotFound)
+            {
+                <h1 class="govuk-heading-l">Page not found</h1>
+                <p class="govuk-body">If you typed the web address, check it is correct.</p>
+                <p class="govuk-body">If you pasted the web address, check you copied the entire address.</p>
+                <p class="govuk-body">
+                    If the web address is correct or you selected a link or button, please
+                    <a class="govuk-link" href="/your-council/">contact us</a>.
+                </p>
+            }
+            else
+            {
+                <h1 class="govuk-heading-l">Sorry, there is a problem</h1>
+                <p class="govuk-body">Please try again later.</p>
+                <p class="govuk-body">
+                    If the problem continues, please
+                    <a class="govuk-link" href="/your-council/">contact us</a>.
+                </p>
+            }
         </div>
     </div>
 }
@@ -30,9 +46,16 @@ else
     @* Development — full-width diagnostics *@
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-full">
-            <h1 class="govuk-heading-l">Sorry, there is a problem</h1>
-            <p class="govuk-body">Please try again later.</p>
-
+            @if (isNotFound)
+            {
+                <h1 class="govuk-heading-l">Page not found</h1>
+                <p class="govuk-body">The page you’re looking for doesn’t exist or may have moved.</p>
+            }
+            else
+            {
+                <h1 class="govuk-heading-l">Sorry, there is a problem</h1>
+                <p class="govuk-body">Please try again later.</p>
+            }
         </div>
     </div>
 
@@ -51,7 +74,7 @@ else
 
                 <div style="margin:0 0 1rem;">
                     <div style="font-weight:bold; color:#900; margin-bottom:0.25rem;">Status code</div>
-                    <div style="padding:0.5rem 0.75rem; background:#fff; border:1px solid #e0b0b0; border-radius:3px;">@Context.Response.StatusCode</div>
+                    <div style="padding:0.5rem 0.75rem; background:#fff; border:1px solid #e0b0b0; border-radius:3px;">@statusCode</div>
                 </div>
 
                 @if (!string.IsNullOrEmpty(cmsError))
@@ -80,7 +103,9 @@ else
 
                 @if (string.IsNullOrEmpty(cmsError) && exceptionFeature?.Error is null)
                 {
-                    <p style="margin:0; color:#555;">No exception or CMS error recorded. This was a pure status-code re-execute (e.g. a plain 404).</p>
+                    <p style="margin:0; color:#555;">
+                        No exception or CMS error recorded. This was a pure status-code re-execute (status @statusCode).
+                    </p>
                 }
             </div>
         </div>

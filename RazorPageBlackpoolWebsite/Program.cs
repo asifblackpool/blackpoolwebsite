@@ -319,7 +319,7 @@ app.UseMiddleware<BreadcrumbMiddleware>();
 
 // Status-code re-execution LAST, so it catches 404s from everything above.
 // Requires an endpoint at /Error — provided by ErrorController.
-app.UseStatusCodePagesWithReExecute("/Error");
+app.UseStatusCodePagesWithReExecute("/Error/{0}");
 
 // ===== WARM UP CONTENSIS CLIENT =====
 //

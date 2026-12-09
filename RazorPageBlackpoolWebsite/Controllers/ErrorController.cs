@@ -30,7 +30,18 @@ namespace RazorPageBlackpoolWebsite.Controllers
                     statusCode, HttpContext.Request.Path);
             }
 
-            Response.StatusCode = statusCode ?? 500;
+            // Prefer the status code from the URL (e.g. /Error/404).
+            // If there isn't one, don't overwrite the status the pipeline
+            // already set (e.g. a 404 from a status-code re-execute).
+            // Only fall back to 500 when there's a real exception.
+            if (statusCode is not null)
+            {
+                Response.StatusCode = statusCode.Value;
+            }
+            else if (feature?.Error is not null)
+            {
+                Response.StatusCode = 500;
+            }
             return View("~/Views/Shared/Error.cshtml");
         }
     }
