@@ -51,9 +51,8 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
 
             // Guard: reject anything that doesn't start like a JSON value.
             var first = item.Content.TrimStart()[0];
-            if (first != '{' && first != '[' && first != '"'
-                && first != 't' && first != 'f' && first != 'n'
-                && first != '-' && !char.IsDigit(first))
+            if (first != '{' && first != '[' && first != '"' && first != 't' && first != 'f' && first != 'n'
+                                                             && first != '-' && !char.IsDigit(first))
             {
                 return htmlContent;
             }

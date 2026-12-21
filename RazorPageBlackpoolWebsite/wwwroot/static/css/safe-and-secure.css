@@ -121,9 +121,11 @@ h1, h2, h3, h4 {
 }
 
 .pcg-content-jumbotron__wrapper {
-  max-width: 1200px;
+  max-width: 100%;
+  width: 100%;
   margin: 0 auto;
   padding: 1rem 1rem 1.5rem;
+  box-sizing: border-box;
 }
 
 /* Breadcrumbs */
@@ -176,23 +178,32 @@ h1, h2, h3, h4 {
   flex-wrap: wrap;
   gap: 0.75rem;
   align-items: center;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /* Search bar */
 .pcg-search-bar {
   display: flex;
-  flex: 1 1 320px;
-  max-width: 640px;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
 }
 
 .pcg-search-bar__input {
-  flex: 1 1 auto;
-  padding: 0.6rem 0.75rem;
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  height: 3rem !important;
+  padding: 0 0.75rem;
   border: 2px solid #1b1b1b;
   border-right: 0;
   font-size: 1rem;
   border-radius: 0;
   background: #ffffff;
+  box-sizing: border-box;
 }
 
 .pcg-search-bar__input:focus {
@@ -202,10 +213,16 @@ h1, h2, h3, h4 {
 
 .pcg-search-bar__btn {
   flex: 0 0 auto;
-  padding: 0.6rem 1.25rem;
+  height: 3rem;
+  padding: 0 1.25rem;
+  font-size: 1rem;
   border-radius: 0;
   border: 2px solid #1d70b8;
   cursor: pointer;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Saved searches bar */
@@ -299,7 +316,7 @@ h1, h2, h3, h4 {
    05. Filter panel
    --------------------------------------------------------- */
 .pcg-filter {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   color: #1b1b1b;
 }
 
@@ -328,7 +345,7 @@ h1, h2, h3, h4 {
 .pcg-postcode-search__title,
 .pcg-search-filter__title {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   padding: 0;
   margin-bottom: 0.5rem;
   display: block;
@@ -350,6 +367,7 @@ h1, h2, h3, h4 {
   gap: 0.5rem;
   cursor: pointer;
   line-height: 1.35;
+  font-size: 0.9rem; /* keep checkbox labels at the original size */
 }
 
 .pcg-custom-checkbox input {
@@ -490,20 +508,21 @@ h1, h2, h3, h4 {
 
 .pcg-filter-collapsible__btn {
   width: 100%;
-  text-align: left;
+  text-align: center;
   background: none;
   border: 0;
-  padding: 0.6rem 0;
-  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   position: relative;
+  display: block;
 }
 
 .pcg-filter-collapsible__btn::after {
   content: "+";
   position: absolute;
-  right: 0;
+  right: 0.5rem;
   font-weight: 400;
 }
 
@@ -954,6 +973,55 @@ h1, h2, h3, h4 {
   }
 }
 
+/* Loading overlay for #directory-root */
+#directory-root {
+    position: relative;
+    min-height: 200px; /* so the overlay has something to cover before results appear */
+}
+
+#directory-root.is-loading::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.75);
+    z-index: 10;
+    pointer-events: all;
+    cursor: progress;
+}
+
+#directory-root.is-loading::after {
+    content: "Loading…";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 11;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: 0.02em;
+}
+
+/* Optional: fade-in of results once loaded */
+#directory-root:not(.is-loading) > * {
+    animation: fadeIn 0.2s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ── Collapsible filter groups ─────────────────────────────────────
+   Content is hidden by default; shown when the button is expanded. */
+.pcg-filter-collapsible__content {
+    display: none;
+}
+
+.pcg-filter-collapsible__btn[aria-expanded="true"] + .pcg-filter-collapsible__content {
+    display: block;
+}
+
 /* Larger screens: slightly more breathing room */
 @media (min-width: 1200px) {
   .pcg-content-jumbotron__title {
@@ -1000,4 +1068,76 @@ h1, h2, h3, h4 {
     break-inside: avoid;
     box-shadow: none;
   }
+}
+
+/* ── Button colours — GOV.UK yellow (#ffdd00) ──────────────────────
+   Applied to all button classes used in the Safe & Secure directory.
+   Placed after the base button rules above so these win on equal
+   specificity. */
+
+.pcg-main-button,
+.pcg-outlined-button,
+.pcg-filter-collapsible__btn,
+.pcg-pagination__link,
+.pcg-search-filter__mobile-btn {
+    background-color: #ffdd00;
+    color: #0b0c0c;
+    border: 1px solid #ffdd00;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Hover — slightly darker yellow */
+.pcg-main-button:hover,
+.pcg-outlined-button:hover,
+.pcg-filter-collapsible__btn:hover,
+.pcg-pagination__link:hover,
+.pcg-search-filter__mobile-btn:hover {
+    background-color: #f5d000;
+    color: #0b0c0c;
+}
+
+/* Focus — GOV.UK-style visible focus ring */
+.pcg-main-button:focus-visible,
+.pcg-outlined-button:focus-visible,
+.pcg-filter-collapsible__btn:focus-visible,
+.pcg-pagination__link:focus-visible,
+.pcg-search-filter__mobile-btn:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #ffdd00;
+}
+
+/* Active — pressed state */
+.pcg-main-button:active,
+.pcg-outlined-button:active,
+.pcg-filter-collapsible__btn:active,
+.pcg-pagination__link:active,
+.pcg-search-filter__mobile-btn:active {
+    background-color: #e5c200;
+    color: #0b0c0c;
+}
+
+/* Current page in the pager — yellow with a dark border so it stands out */
+.pcg-pagination__item--current .pcg-pagination__link {
+    background-color: #ffdd00;
+    color: #0b0c0c;
+    border: 2px solid #0b0c0c;
+    font-weight: 700;
+}
+
+/* Disabled state — muted */
+.pcg-pagination__link:disabled,
+.pcg-main-button:disabled,
+.pcg-outlined-button:disabled {
+    background-color: #e5e5e5;
+    color: #6f777b;
+    border-color: #e5e5e5;
+    cursor: not-allowed;
+}
+
+/* Remove the underline on the pager links if the base styles add one */
+.pcg-pagination__link {
+    text-decoration: none;
 }

@@ -108,7 +108,15 @@ builder.Services.AddScoped<IZengentiClient, ZengentiClientAdapter>();
 builder.Services.AddScoped<ContentViewModelService>();
 
 // ===== MVC Controllers =====
-builder.Services.AddControllersWithViews();
+// AddNewtonsoftJson: our ContentApiController returns JObject items (flat entry
+// data). System.Text.Json cannot serialise JObject — it enumerates the properties
+// but writes empty values — so MVC output must use Newtonsoft.
+builder.Services.AddControllersWithViews()
+    .AddNewtonsoftJson(options =>
+    {
+        options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore;
+        options.SerializerSettings.NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore;
+    });
 
 // Required by PdfController to fetch files from Contensis storage
 builder.Services.AddHttpClient();
@@ -251,7 +259,21 @@ app.Use(async (context, next) =>
 app.UseContentModelling();
 app.UseForwardedHeaders();
 
-app.UseStaticFiles();
+// ─────────────────────────────────────────────────────────────────────
+// STATIC FILES — including .inc
+//
+// Handlebars templates live under wwwroot/static/... as .inc files.
+// .inc is NOT in the default MIME map, so UseStaticFiles() would decline
+// to serve them (resulting in a 404). Register the mapping explicitly so
+// the template fetches in safeandsecuredirectory.js work.
+// ─────────────────────────────────────────────────────────────────────
+var staticContentTypes = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
+staticContentTypes.Mappings[".inc"] = "text/plain";
+
+app.UseStaticFiles(new StaticFileOptions
+{
+    ContentTypeProvider = staticContentTypes
+});
 
 // Proxy asset requests to the Classic backend so PDFs, CSVs, Office
 // documents etc. are served correctly instead of being routed to the

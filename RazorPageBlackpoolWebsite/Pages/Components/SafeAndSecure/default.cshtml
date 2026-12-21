@@ -1,0 +1,25 @@
+﻿@using Content.Modelling.Models.Components
+@model SafeAndSecureComponent
+@inject IWebHostEnvironment Env
+
+@if (!string.IsNullOrWhiteSpace(Model.Title))
+{
+        <section class="safe-and-secure" style="display:none;">
+            <h2>@Model.Title</h2>
+        </section>
+}
+
+<div id="directory-root"
+     data-version-status="@(Env.IsDevelopment() ? "latest" : "")">
+</div>
+
+<link rel="stylesheet" href="/static/css/safe-and-secure.css" />
+<script type="text/javascript" src="/static/js/services/safeandsecureservices.js"></script>
+<script type="text/javascript" src="/static/js/pages/safeandsecuredirectory.js"></script>
+<script type="text/javascript">
+    document.addEventListener('DOMContentLoaded', function () {
+        safeandsecureservices.setDebug(true);
+        safeandsecuredirectory.setDebug(true);
+        safeandsecuredirectory.init();
+    });
+</script>
