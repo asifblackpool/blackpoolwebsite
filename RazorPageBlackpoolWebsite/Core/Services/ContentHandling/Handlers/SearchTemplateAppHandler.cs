@@ -63,6 +63,7 @@ namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers
                 ResourceHelper.AddScript(context, "/static/SiteElements/ChannelShift/scripts/bootstrap-select.min.js");
                 ResourceHelper.AddScript(context, "/static/SiteElements/ChannelShift/scripts/services/pagingservices.js");
 
+
                 // Google Maps (only if an API key is available)
                 var apiKey = !string.IsNullOrEmpty(component.GoogleMapsApiKey)
                     ? component.GoogleMapsApiKey
