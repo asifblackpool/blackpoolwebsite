@@ -676,6 +676,7 @@ h1, h2, h3, h4 {
 .pcg-result__link {
   color: #1d70b8;
   text-decoration: none;
+  font-size: 1.8rem;
 }
 
 .pcg-result__link:hover {
@@ -710,15 +711,17 @@ h1, h2, h3, h4 {
 }
 
 .pcg-result__contact-icon {
-  width: 1.1rem;
+  width: 5rem;
   display: inline-block;
   color: #555;
+  font-size: 1.1rem;
 }
 
 .pcg-result__contact-link {
   color: #1d70b8;
   text-decoration: none;
   word-break: break-word;
+  /* font-size: 1rem; */
 }
 
 .pcg-result__contact-link:hover {
@@ -740,6 +743,7 @@ h1, h2, h3, h4 {
   border-radius: 999px;
   padding: 0.1rem 0.6rem;
   font-size: 0.75rem;
+  margin-top: 1rem;
 }
 
 .pcg-result__actions {

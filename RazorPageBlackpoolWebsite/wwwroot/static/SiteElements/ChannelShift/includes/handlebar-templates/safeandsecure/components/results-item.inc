@@ -5,7 +5,7 @@
 
         <div class="pcg-result__main">
             <h2 class="pcg-result__title">
-                <a class="pcg-result__link" href="/safe-and-secure/{{sys.slug}}">{{business}}</a>
+                <span class="pcg-result__link" >{{business}}</span>
             </h2>
 
             <p class="pcg-result__description">{{proprietor}}</p>
@@ -15,21 +15,21 @@
 
                 {{#if telephone}}
                 <li class="pcg-result__contact-item">
-                    <span class="pcg-result__contact-icon" aria-hidden="true">&#9742;</span>
+                    <span class="pcg-result__contact-icon" aria-hidden="true">Telephone</span>
                     <a class="pcg-result__contact-link" href="tel:{{telephone}}">{{telephone}}</a>
                 </li>
                 {{/if}}
 
                 {{#if mobile}}
                 <li class="pcg-result__contact-item">
-                    <span class="pcg-result__contact-icon" aria-hidden="true">&#9742;</span>
+                    <span class="pcg-result__contact-icon" aria-hidden="true">Mobile</span>
                     <a class="pcg-result__contact-link" href="tel:{{mobile}}">{{mobile}}</a>
                 </li>
                 {{/if}}
 
                 {{#if email}}
                 <li class="pcg-result__contact-item">
-                    <span class="pcg-result__contact-icon" aria-hidden="true">&#9993;</span>
+                    <span class="pcg-result__contact-icon" aria-hidden="true">Email</span>
                     <a class="pcg-result__contact-link" href="mailto:{{email}}">{{email}}</a>
                 </li>
                 {{/if}}
@@ -37,14 +37,14 @@
                 {{! Address — assembled from the four fields, whichever are present }}
                 {{#if address1}}
                 <li class="pcg-result__contact-item">
-                    <span class="pcg-result__contact-icon" aria-hidden="true">&#127968;</span>
+                    <span class="pcg-result__contact-icon" aria-hidden="true">Address</span>
                     <span class="pcg-result__contact-text">{{address1}}{{#if address2}}, {{address2}}{{/if}}{{#if town}}, {{town}}{{/if}}{{#if postcode}}, {{postcode}}{{/if}}</span>
                 </li>
                 {{/if}}
 
                 {{#if website}}
                 <li class="pcg-result__contact-item">
-                    <span class="pcg-result__contact-icon" aria-hidden="true">&#127760;</span>
+                    <span class="pcg-result__contact-icon" aria-hidden="true">Website</span>
                     <a class="pcg-result__contact-link" href="{{website}}" target="_blank" rel="noopener">Visit website</a>
                 </li>
                 {{/if}}

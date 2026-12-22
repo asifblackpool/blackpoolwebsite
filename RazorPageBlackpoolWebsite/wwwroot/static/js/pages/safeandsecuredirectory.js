@@ -41,7 +41,7 @@ window.safeandsecuredirectory = (function () {
         page: 1,
         pageSize: 12,
         versionStatus: undefined,
-        pageTitle: 'Safe & Secure  Finder - Directory',
+        pageTitle: 'Find a safe and secure trader',
         search: '',
         filters: {
             category: [],

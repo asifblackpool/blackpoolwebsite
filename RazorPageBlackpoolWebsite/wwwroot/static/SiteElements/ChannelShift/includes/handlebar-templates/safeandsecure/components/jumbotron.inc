@@ -20,8 +20,8 @@
                        name="searchText"
                        type="text"
                        class="pcg-search-bar__input"
-                       aria-label="Search Safe & Secure Finder"
-                       placeholder="Search Safe & Secure Finder"
+                       aria-label="Search the safe and secure directory"
+                       placeholder="Search the safe and secure directory"
                        value="{{search}}">
                 <button type="submit" class="pcg-main-button pcg-search-bar__btn">Search</button>
             </form>
