@@ -17,7 +17,7 @@ namespace RazorPageBlackpoolWebsite.Controllers.Api
     ///   GET /custom/api/content/safeAndSecure/entries?sort=business;asc
     /// </summary>
     [ApiController]
-    [Route("custom/api/content")]
+    [Route("bespoke/api/content")]
     public class ContentApiController : ControllerBase
     {
         private const int MaxFetchAll = 10000;

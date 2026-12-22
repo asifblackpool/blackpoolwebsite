@@ -17,7 +17,7 @@ window.safeandsecureservices = (function () {
     'use strict';
 
     var LOG_PREFIX   = '[safeandsecureservices]';
-    var BASE         = '/custom/api/content';
+    var BASE         = '/bespoke/api/content';
     var CONTENT_TYPE = 'safeAndSecure';
 
     var debug = false;
