@@ -1,12 +1,14 @@
-﻿using Content.Modelling.Models.GenericTypes;
-using global::RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
+﻿using global::RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Interfaces;
 using global::RazorPageBlackpoolWebsite.Helpers.Wrappers;
 using global::RazorPageBlackpoolWebsite.Helpers;
 // File: Core/Services/ContentHandling/Handlers/SearchTemplateAppHandler.cs
-using Content.Modelling.Helpers;
+
 using Microsoft.AspNetCore.Html;
 using Newtonsoft.Json;
 using Content.Modelling.Core.Models.Components;
+using Content.Modelling.Models.GenericTypes;
+using Content.Modelling.Helpers;
+
 
 
 namespace RazorPageBlackpoolWebsite.Core.Services.ContentHandling.Handlers

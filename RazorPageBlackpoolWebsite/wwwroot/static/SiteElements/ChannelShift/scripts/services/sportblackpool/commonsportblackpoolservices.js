@@ -1,11 +1,8 @@
 ﻿"use strict";
 (function (commonsportblackpoolservices, $, undefined) {
 
-    var _timeout = 50;
- 
     var overlayTemplates = function (Id) {
         var overlayTemplate = {
-         
             contentIDs: {
                 overlay: Id
             },
@@ -15,7 +12,6 @@
             clearOverlay: function () {
                 $('#' + this.contentIDs.overlay).html('');
             },
-
             reset: function () { }
         };
 
@@ -27,21 +23,20 @@
     };
 
     commonsportblackpoolservices.show = function (Id) {
-        $('#' + Is).show();
+        $('#' + Id).show();
     };
 
-    commonsportblackpoolservices.hide = function () {
-        hide();
+    commonsportblackpoolservices.hide = function (Id) {
+        hide(Id);
     };
-    
-    commonsportblackpoolservices.overlay = function (Id,width, message) {
 
-        (overlayTemplates()).populateOverlay(message);
+    commonsportblackpoolservices.overlay = function (Id, width, message) {
+        overlayTemplates(Id).populateOverlay(message);
 
         var style = "width:{0}%; border:solid {1}px purple;";
         style = style.replace('{0}', width).replace('{1}', (width > 0) ? 2 : 0);
-        hide();
-        $("#" +Id).attr('style', style);
+        hide(Id);
+        $("#" + Id).attr('style', style).show();
     };
-    
+
 })(window.commonsportblackpoolservices = window.commonsportblackpoolservices || {}, jQuery);

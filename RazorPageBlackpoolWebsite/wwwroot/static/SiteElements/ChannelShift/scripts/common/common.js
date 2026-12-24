@@ -119,23 +119,23 @@ var logger = function () {
                     entriesSearch   :'/api/delivery/project/{0}/search'
                 }
             },
-            democracyUrl: root() + '/api/Democracy/',
-            veoliaUrl: root() + '/api/WasteServices/',
-            bartecUrl: root() + '/api/bartec/',
-            surgeTestingUrl: root() + '/api/surgetesting/',
-            googleUrl: root() + '/api/Google/',
-            googleSheetsUrl: root() + '/api/googlesheets/',
-            pollingStationUrl: root() + '/api/pollingstation/',
-            webCasting: root() + "/api/WebCast/",
-            locationMaps: root() + "/api/LocationMaps/",
-            nhschoicesUrl: root() + "/api/NHSChoices/",
-            twitterUrl: root() + '/api/twitter/',
-            libraryUrl: root() + '/api/library',
+            democracyUrl            : root() + '/api/Democracy/',
+            veoliaUrl               : root() + '/api/WasteServices/',
+            bartecUrl               : root() + '/api/bartec/',
+            surgeTestingUrl         : root() + '/api/surgetesting/',
+            googleUrl               : root() + '/api/Google/',
+            googleSheetsUrl         : root() + '/api/googlesheets/',
+            pollingStationUrl       : root() + '/api/pollingstation/',
+            webCasting              : root() + "/api/WebCast/",
+            locationMaps            : root() + "/api/LocationMaps/",
+            nhschoicesUrl           : root() + "/api/NHSChoices/",
+            twitterUrl              : root() + '/api/twitter/',
+            libraryUrl              : root() + '/api/library',
             sportWebBookingUrl      : 'https://webbookings.blackpool.gov.uk/connect/mrmlogin.aspx',
             sportWebBookingJoinUrl  : 'http://sport.blackpool.gov.uk/offers/ ',
-            includePollingStation: true,
-            includeGoogleServices: false,
-            precompiledHandlebars: false
+            includePollingStation   : true,
+            includeGoogleServices   : false,
+            precompiledHandlebars   : false
         };
     };
 

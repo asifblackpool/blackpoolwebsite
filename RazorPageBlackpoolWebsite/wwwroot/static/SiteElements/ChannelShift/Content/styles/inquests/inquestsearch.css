@@ -11,7 +11,7 @@
     background: url(/static/SiteElements/ChannelShift/Content/images/header-menu/magglass.svg) no-repeat;
     background-size: 20px 34px;
     background-position-x:4px;
-    background-position-y:0px;
+    background-position-y:7px;
     background-color:#fff;
     width:30px;
     border:solid 1px #fff;
@@ -173,6 +173,61 @@ ul.pagination > li > a.right-link {
             width: 75%;
         }
     }
+
+
+    /* ── Standardise the search widget to 48px height ─────────────────── */
+
+/* Input */
+.input-group > input.form-control.biginput {
+    height: 48px;
+    line-height: 48px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+/* Magnifying-glass search button */
+button#generic-search-button {
+    height: 48px;
+    background-position-y: 50%;
+    background-size: 22px 22px;
+}
+
+/* Reset button — inside .generic-reset */
+.generic-reset button,
+.generic-reset .btn,
+.generic-reset a.btn {
+    height: 48px;
+    padding: 0 16px;
+    line-height: 48px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Filter button / dropdown — inside .generic-filter */
+.generic-filter button,
+.generic-filter .btn,
+.generic-filter .dropdown-toggle,
+.generic-filter .bootstrap-select > .dropdown-toggle {
+    height: 48px;
+    padding: 0 16px;
+    line-height: 48px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* In case the filter is a plain <select> rather than a Bootstrap dropdown */
+.generic-filter select {
+    height: 48px;
+    padding: 0 12px;
+    line-height: 48px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
 
 
 

@@ -22,7 +22,6 @@
 
 
   <ItemGroup>
-    <ProjectReference Include="..\..\shared\lgwebsite.data\content.modelling\Content.Modelling.csproj" Condition="Exists('..\..\shared\lgwebsite.data\content.modelling\Content.Modelling.csproj')" />
     <ProjectReference Include="..\RazorPageBlackpoolWebsite\RazorPageBlackpoolWebsite.csproj" />
   </ItemGroup>
 

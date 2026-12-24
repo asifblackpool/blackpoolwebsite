@@ -1,12 +1,12 @@
 ﻿"use strict";
 (function (timetableservices, $, undefined) {
 
-    var _baseUrl            = '/custom/api/contenttype/entries/';
+    var _baseUrl            = '/bespoke/api/content/';
     var _apiSearchUrl       = null;
     var _tableId            = 'familyhubtimetable';
     var _dropdownId         = 'ddl-location';
     var _dropdownDayId      = 'ddl-day';
-    var _dropdownClassId    = 'ddl-class'
+    var _dropdownClassId    = 'ddl-class';
     var _commonservices     = null;
     var _dateservices       = null;
     var _overlayId          = null;
@@ -17,8 +17,7 @@
 
     var dayEnum = { Mon: 1, Tues: 2, Weds: 3, Thurs: 4, Fri: 5, Sat: 6, Sun: 7 };
 
- 
-    function TimeTable(Id, title, location, time, day, dayId, address, moreinformation, sd, ed, tt,booking) {
+    function TimeTable(Id, title, location, time, day, dayId, address, moreinformation, sd, ed, tt, booking) {
         this.Id = Id;
         this.Title = title;
         this.Location = location;
@@ -30,7 +29,7 @@
         this.StartDate = sd;
         this.EndDate = ed;
         this.TermTime = tt;
-        this.Booking = booking
+        this.Booking = booking;
     };
 
     var listTag = function (Id, value) {
@@ -52,10 +51,10 @@
             case 'Thursday':
                 return dayEnum.Thurs;
             case 'Friday':
-                return dayEnum.Fri
+                return dayEnum.Fri;
             case 'Saturday':
                 return dayEnum.Sat;
-            case 'Monday':
+            case 'Sunday':
                 return dayEnum.Sun;
             default:
                 return 0;
@@ -63,8 +62,7 @@
     };
 
     var formatAddress = function (entry) {
-
-        var address = ""
+        var address = "";
         if (entry !== null) {
             address = entry.venue;
             address = (entry.town !== null) ? address + "<br/>" + entry.address : "";
@@ -78,7 +76,7 @@
     var formatMoreInformation = function (info) {
         var text = "";
         if (info !== null) {
-            text = "<strong>{0}</strong><br/>".replace("{0}", info.title)
+            text = "<strong>{0}</strong><br/>".replace("{0}", info.title);
             text = text + info.longText;
         }
 
@@ -90,7 +88,6 @@
     };
 
     var getRow = function (objthis) {
-
         var row = objthis.closest('tr');
         /* mobile view */
         if (row !== null && row[0].className === 'child') {
@@ -105,7 +102,6 @@
     };
 
     var bindDataTable = function (data) {
-
         _table = $('#' + _tableId).DataTable({
             responsive: true,
             data: data,
@@ -137,8 +133,6 @@
                 { data: 'StartDate', visible: false },
                 { data: 'EndDate', visible: false },
                 { data: 'Booking', visible: false },
-
-               
             ],
             order: [[5, 'asc'], [8, 'asc']],
             rowGroup: {
@@ -148,13 +142,10 @@
     };
 
     var bindMoreInfoEvent = function () {
-
         var populatePopup = function () {
-        
             var row = getRow($(this));
 
-        
-            $("h4.modal-title").html(row.Title)
+            $("h4.modal-title").html(row.Title);
             var data = _template;
 
             data = data.replace("{0}", formatDate(row.StartDate));
@@ -177,7 +168,6 @@
     };
 
     var bindBookingEvent = function () {
-
         var book = function () {
             var row = getRow($(this));
             window.location.href = (row.Booking === '#') ? "#" : row.Booking;
@@ -195,7 +185,6 @@
 
     var venueOnChange = function () {
         $('#' + _dropdownId + ' li a').on('click', function (e) {
-
             var value = $(this).attr("id").split("_")[1];
             var text = $(this).text();
 
@@ -214,7 +203,6 @@
 
     var classOnChange = function () {
         $('#' + _dropdownClassId + ' li a').on('click', function (e) {
-
             var value = $(this).attr("id").split("_")[1];
             var text = $(this).text();
 
@@ -232,7 +220,6 @@
     };
 
     var dayOnChange = function () {
-
         var bindDropdown = function () {
             $('#' + _dropdownDayId).append(listTag(-1, 'All'));
             $('#' + _dropdownDayId).append(listTag(dayEnum.Mon, 'Monday'));
@@ -242,13 +229,11 @@
             $('#' + _dropdownDayId).append(listTag(dayEnum.Fri, 'Friday'));
             $('#' + _dropdownDayId).append(listTag(dayEnum.Sat, 'Saturday'));
             $('#' + _dropdownDayId).append(listTag(dayEnum.Sun, 'Sunday'));
-
         };
 
         bindDropdown();
 
         $('#' + _dropdownDayId + ' li a').on('click', function (e) {
-
             var value = $(this).attr("id").split("_")[1];
             var text = $(this).text();
 
@@ -283,13 +268,11 @@
         };
 
         var venuedataDropDown = function (list) {
-
             const arrayOfStrings = ['central family hub', 'north family hub', 'south family hub'];
             var counter = 1;
             var ddl = list.sort();
             $('#' + _dropdownId).append(listTag(-1, 'All Venues'));
             $.each(ddl, function (i, item) {
-
                 var str = ddl[i].venue;
                 const found = isUndefined(arrayOfStrings.find(v => v.includes(str.toLowerCase())));
                 if (found !== "") {
@@ -307,7 +290,7 @@
             var counter = 1;
             var temp = new Array();
             $.each(filtered, function (i, item) {
-                  temp.push(item.Title);    
+                temp.push(item.Title);
             });
             temp.sort();
             $('#' + _dropdownClassId).append(listTag(-1, 'All'));
@@ -319,75 +302,74 @@
         };
 
         $.when(
-            $.get(_baseUrl + 'familyHubEvents',
-              function (data, status) {
-                  var item = null;
+            $.get(_baseUrl + 'familyHubEvents/entries?page=1&pageSize=100',
+                function (data, status) {
+                    // New API returns an envelope: { items: [...], totalItems, ... }
+                    var items = (data && data.items) ? data.items : data;
+                    var item = null;
 
-                  if (data !== null) {
-                      for (var i = 0; i < data.length; i++) {
-                          item = data[i];
-                          var location = (item.venue === null) ? "Unknown" : item.entry.venue;
-                          var enddate = _dateservices.convertSQLDateWithoutTime(item.endDate);
-                          var strdate = enddate.getDate() + "-" + enddate.getMonth() + "-" + enddate.getYear();
-                          var futureDate = _dateservices.GreaterThanToday(strdate);
-                          var booking = (item.booking === null) ? "#" : item.booking;
-                          var termtimeonly = (item.termTimeOnly.length > 0) ? item.termTimeOnly[0] : "";
-                          var days = item.day;
+                    if (items !== null) {
+                        for (var i = 0; i < items.length; i++) {
+                            item = items[i];
+                            var location = (item.entry === null) ? "Unknown" : item.entry.venue;
+                            var enddate = _dateservices.convertSQLDateWithoutTime(item.endDate);
+                            var strdate = enddate.getDate() + "-" + enddate.getMonth() + "-" + enddate.getYear();
+                            var futureDate = _dateservices.GreaterThanToday(strdate);
+                            var booking = (item.booking === null) ? "#" : item.booking;
+                            var termtimeonly = (item.termTimeOnly.length > 0) ? item.termTimeOnly[0] : "";
+                            var days = item.day;
 
-                          for (var j = 0; j < days.length; j++) {
-                              _list.push(
-                                  new TimeTable(
-                                      item.sys.id + "_" + item.day[j],
-                                      item.entryTitle,
-                                      location,
-                                      item.familyHub,
-                                      item.day[j],
-                                      getDayEnum(item.day[j]),
-                                      formatAddress(item.entry),
-                                      formatMoreInformation(item.moreInformation),
-                                      _dateservices.convertSQLDateWithoutTime(item.startDate),
-                                      enddate,
-                                      termtimeonly,
-                                      item.booking
-                                  )
-                              );        
-                          }   
-                      }
-                      _template = $('section.center-modal').html();
-                      bindDataTable(_list);
-                      bindMoreInfoEvent();
-                      bindPageEvent();
-                      bindBookingEvent();
-                      dayOnChange();
-                  }
-              }
-           ).fail(function () { alert('family hub events timetable data fail fetch'); }),
+                            for (var j = 0; j < days.length; j++) {
+                                _list.push(
+                                    new TimeTable(
+                                        item.sys.id + "_" + item.day[j],
+                                        item.entryTitle,
+                                        location,
+                                        item.familyHub,
+                                        item.day[j],
+                                        getDayEnum(item.day[j]),
+                                        formatAddress(item.entry),
+                                        formatMoreInformation(item.moreInformation),
+                                        _dateservices.convertSQLDateWithoutTime(item.startDate),
+                                        enddate,
+                                        termtimeonly,
+                                        item.booking
+                                    )
+                                );
+                            }
+                        }
+                        _template = $('section.center-modal').html();
+                        bindDataTable(_list);
+                        bindMoreInfoEvent();
+                        bindPageEvent();
+                        bindBookingEvent();
+                        dayOnChange();
+                    }
+                }
+            ).fail(function () { alert('family hub events timetable data fail fetch'); }),
 
             $.post(_apiSearchUrl, venuedata(),
                 function (data, status) {
                     venuedataDropDown(data.items);
-           
-              }
-           ).fail(function () { alert('family hub events timetable dropdown location fetch fail fetch'); })
+                }
+            ).fail(function () { alert('family hub events timetable dropdown location fetch fail fetch'); })
         ).then(function () {
-             titledataDropDown(_list);
-             console.log('data clean up requests finished');
+            titledataDropDown(_list);
+            console.log('data clean up requests finished');
 
-            setTimeout(function() {  _csbs.overlay(_overlayId, 0, ""); }, 1000);
-         });
+            setTimeout(function () { _csbs.overlay(_overlayId, 0, ""); }, 1000);
+        });
     };
 
-    timetableservices.init = function (commonservices, dateservices,csbs, overlayId) {
+    timetableservices.init = function (commonservices, dateservices, csbs, overlayId) {
         console.log('run fun family events services init');
         _commonservices = commonservices;
         _dateservices = dateservices;
         _apiSearchUrl = _commonservices.Config().deliveryApi.rootUrl + _commonservices.Config().deliveryApi.templateUrls.entriesSearch;
         _apiSearchUrl = _apiSearchUrl.replace("{0}", _commonservices.Config().deliveryApi.projectId);
-        _overlayId = overlayId
+        _overlayId = overlayId;
         _csbs = csbs;
         getTableData();
     };
-
-   
 
 })(window.timetableservices = window.timetableservices || {}, jQuery);
