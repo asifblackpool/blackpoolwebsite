@@ -13,9 +13,9 @@ namespace RazorPageBlackpoolWebsite.Services   // ← copy from your existing fi
 
         public SiteConfig()
         {
-            SitePath = Environment.GetEnvironmentVariable("SITE_PATH");
-            SiteController = Environment.GetEnvironmentVariable("SITE_CONTROLLER");
-            ViewFolder = Environment.GetEnvironmentVariable("VIEW_FOLDER");
+            SitePath        = Environment.GetEnvironmentVariable("SITE_PATH");
+            SiteController  = Environment.GetEnvironmentVariable("SITE_CONTROLLER");
+            ViewFolder      = Environment.GetEnvironmentVariable("VIEW_FOLDER");
 
             if (string.IsNullOrWhiteSpace(SitePath))
                 throw new InvalidOperationException("SITE_PATH is not set. Set it in .env or a launch profile.");
